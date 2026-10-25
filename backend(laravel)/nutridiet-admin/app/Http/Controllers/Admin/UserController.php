@@ -115,4 +115,15 @@ class UserController extends Controller
 
         return back()->with('success', "Status {$user->name} → {$user->status}.");
     }
+
+    public function resetPassword(Request $request, User $user)
+    {
+        $request->validate([
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user->update(['password' => bcrypt($request->password)]);
+
+        return back()->with('success', "Password {$user->name} berhasil diubah.");
+    }
 }

@@ -25,5 +25,12 @@ Route::prefix('admin')->middleware('admin')->group(function () {
         'destroy' => 'admin.users.destroy',
     ]);
     Route::get('/nutrition', [TrackerController::class, 'nutrition'])->name('admin.nutrition');
+    Route::get('/nutrition/{log}/edit', [TrackerController::class, 'nutritionEdit'])->name('admin.nutrition.edit');
+    Route::put('/nutrition/{log}', [TrackerController::class, 'nutritionUpdate'])->name('admin.nutrition.update');
+    Route::delete('/nutrition/{log}', [TrackerController::class, 'nutritionDestroy'])->name('admin.nutrition.destroy');
     Route::get('/activities', [TrackerController::class, 'activities'])->name('admin.activities');
+    Route::get('/activities/{log}/edit', [TrackerController::class, 'activitiesEdit'])->name('admin.activities.edit');
+    Route::put('/activities/{log}', [TrackerController::class, 'activitiesUpdate'])->name('admin.activities.update');
+    Route::delete('/activities/{log}', [TrackerController::class, 'activitiesDestroy'])->name('admin.activities.destroy');
+    Route::post('/users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('admin.users.reset-password');
 });

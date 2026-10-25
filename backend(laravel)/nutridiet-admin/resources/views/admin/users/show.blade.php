@@ -22,6 +22,9 @@
       <form action="/admin/users/{{ $user->id }}/toggle-status" method="POST" class="flex-1">@csrf
         <button class="w-full text-sm font-bold py-2 rounded-xl {{ $user->status==='active'?'bg-amber-100 text-amber-700':'bg-green-600 text-white' }}">{{ $user->status==='active'?'Nonaktifkan':'Aktifkan' }}</button>
       </form>
+      <form action="/admin/users/{{ $user->id }}/reset-password" method="POST" class="flex-1">@csrf
+        <button class="w-full text-sm font-bold py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">Reset Password</button>
+      </form>
       <form action="/admin/users/{{ $user->id }}" method="POST" onsubmit="return confirm('Hapus user ini?')">@csrf @method('DELETE')
         <button class="bg-red-100 text-red-600 text-sm font-bold px-4 py-2 rounded-xl">Hapus</button>
       </form>
