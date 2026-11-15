@@ -21,6 +21,7 @@
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:contentDescription="@string/logo_desc"
+            android:scaleType="fitCenter"
             android:src="@drawable/logo_nutridiet" />
 
         <LinearLayout
@@ -61,7 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="@string/profile_sub"
-                android:scaleType="centerCrop"
+android:scaleType="fitCenter"
                 android:src="@drawable/profile_avatar" />
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
@@ -96,11 +97,11 @@
                         android:layout_height="80dp"
                         app:cardCornerRadius="40dp"
                         app:cardElevation="0dp">
-                        <ImageView
+<ImageView
                             android:id="@+id/imgAvatar"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:scaleType="centerCrop"
+                            android:scaleType="fitCenter"
                             android:src="@drawable/profile_avatar" />
                     </com.google.android.material.card.MaterialCardView>
                     <TextView
@@ -109,8 +110,8 @@
                         android:layout_gravity="bottom|end"
                         android:background="@drawable/bg_btn_primary"
                         android:gravity="center"
-                        android:text="âœ“"
-                        android:textColor="@color/on_primary"
+                        android:text="✓"
+                        android:textColor="@color/on_primary_container"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </FrameLayout>
@@ -144,7 +145,7 @@
                         android:paddingEnd="10dp"
                         android:paddingTop="4dp"
                         android:paddingBottom="4dp"
-                        android:text="ðŸŒ¿ Member Aktif"
+                        android:text="🌿 Member Aktif"
                         android:textColor="@color/on_secondary_fixed"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -164,8 +165,8 @@
                         android:paddingEnd="10dp"
                         android:paddingTop="4dp"
                         android:paddingBottom="4dp"
-                        android:text="ðŸ”¥ 24 Hari Mencatat Rutin"
-                        android:textColor="@color/on_tertiary_fixed"
+                        android:text="🔥 24 Hari Mencatat Rutin"
+                        android:textColor="@color/on_secondary_fixed"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -240,7 +241,7 @@
                         android:paddingTop="6dp"
                         android:paddingBottom="6dp">
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_now" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="58.5 kg" android:textColor="@color/primary" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tvWeightNow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="58.5 kg" android:textColor="@color/primary" android:textSize="16sp" android:textStyle="bold" />
                     </LinearLayout>
                     <LinearLayout
                         android:layout_width="0dp"
@@ -301,7 +302,7 @@
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/height_title" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                         <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_height" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="165 cm" android:textColor="@color/on_surface" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvHeight" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="165 cm" android:textColor="@color/on_surface" android:textSize="26sp" android:textStyle="bold" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/height_sub" android:textColor="@color/on_surface_variant" android:textSize="11sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -317,7 +318,7 @@
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/bmi_title" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                         <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_health" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="21.5 IMT" android:textColor="@color/on_surface" android:textSize="26sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvBmi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="21.5 IMT" android:textColor="@color/on_surface" android:textSize="26sp" android:textStyle="bold" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:background="@drawable/bg_streak" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:text="@string/bmi_ok" android:textColor="@color/on_secondary_fixed" android:textSize="11sp" android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -338,21 +339,21 @@
                 </LinearLayout>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/bg_field" android:gravity="center_horizontal" android:orientation="vertical" android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ðŸ¥¦" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🥦" android:textSize="22sp" />
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pencinta Sayur" android:textColor="@color/on_surface" android:textSize="11sp" android:textStyle="bold" android:gravity="center" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Makan serat 14h" android:textColor="@color/on_surface_variant" android:textSize="10sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Makan serat 14h" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                     </LinearLayout>
                     <Space android:layout_width="8dp" android:layout_height="match_parent" />
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/bg_field" android:gravity="center_horizontal" android:orientation="vertical" android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ðŸ’§" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="💧" android:textSize="22sp" />
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Juara Hidrasi" android:textColor="@color/on_surface" android:textSize="11sp" android:textStyle="bold" android:gravity="center" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.5L / hari" android:textColor="@color/on_surface_variant" android:textSize="10sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2.5L / hari" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                     </LinearLayout>
                     <Space android:layout_width="8dp" android:layout_height="match_parent" />
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/bg_field" android:gravity="center_horizontal" android:orientation="vertical" android:padding="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ðŸ†" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🏆" android:textSize="22sp" />
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Disiplin 21 Hari" android:textColor="@color/on_surface" android:textSize="11sp" android:textStyle="bold" android:gravity="center" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Target kalori pas" android:textColor="@color/on_surface_variant" android:textSize="10sp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Target kalori pas" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -367,7 +368,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ðŸ¥—" android:textSize="20sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🥗" android:textSize="20sp" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:text="@string/detail_title" android:textColor="@color/on_surface" android:textSize="16sp" android:textStyle="bold" />
                 </LinearLayout>
 
@@ -395,12 +396,12 @@
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/device_title" android:textColor="@color/on_surface" android:textSize="12sp" android:textStyle="bold" />
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/device_sub" android:textColor="@color/on_surface_variant" android:textSize="12sp" />
                     </LinearLayout>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:elevation="1dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="â— Tersambung" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_card" android:elevation="1dp" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:text="● Tersambung" android:textColor="@color/primary" android:textSize="11sp" android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
             <!-- CTA -->
-            <Button
+            <Button style="@style/Widget.Nutridiet.Button"
                 android:id="@+id/btnEditProfile"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
@@ -415,7 +416,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <Button
+            <Button style="@style/Widget.Nutridiet.Button"
                 android:id="@+id/btnReport"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"

@@ -11,7 +11,7 @@ class ProfileActivity : AppCompatActivity() {
         startActivity(Intent(this, MainActivity::class.java).apply {
             putExtra(MainActivity.EXTRA_TAB, MainActivity.TAB_PROFILE)
         })
-        overridePendingTransition(0, 0)
+        overridePendingTransition(R.anim.activity_enter, R.anim.activity_exit)
         finish()
     }
 }

@@ -1,7 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Nutridiet" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Tema gelap memakai pemetaan warna yang sama; hanya ikon status/navigation
+         bar yang dibalik agar tetap terlihat di atas latar gelap. -->
+    <style name="Base.Theme.Nutridiet" parent="Theme.Nutridiet.Colors">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>

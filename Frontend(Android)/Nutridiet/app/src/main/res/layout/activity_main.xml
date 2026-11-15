@@ -3,7 +3,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="@color/surface_lowest"
+    android:fitsSystemWindows="true"
     android:orientation="vertical">
 
     <!-- Konten tiap tab (fragment). Navbar di bawah dibuat tetap,
@@ -44,13 +45,6 @@
                 <ImageView android:id="@+id/iconActivity" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_monitoring" />
             </LinearLayout>
             <TextView android:id="@+id/labelActivity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_activity" android:textSize="11sp" android:textColor="@color/on_surface_variant" />
-        </LinearLayout>
-
-        <LinearLayout android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
-            <LinearLayout android:id="@+id/pillProfile" android:layout_width="48dp" android:layout_height="28dp" android:gravity="center" android:orientation="vertical">
-                <ImageView android:id="@+id/iconProfile" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_person" />
-            </LinearLayout>
-            <TextView android:id="@+id/labelProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/nav_profile" android:textSize="11sp" android:textColor="@color/on_surface_variant" />
         </LinearLayout>
 
         <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">

@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.example.nutridiet.MainActivity
 import com.google.android.material.switchmaterial.SwitchMaterial
 
 class SettingsFragment : Fragment() {
@@ -28,12 +29,17 @@ class SettingsFragment : Fragment() {
         setupSwitches(view)
         setupSearch(view)
         setupRows(view)
+        view.findViewById<View>(R.id.btnProfileAvatar)?.setOnClickListener {
+            (requireActivity() as MainActivity).switchTab(MainActivity.TAB_PROFILE)
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        // Segarkan label tema setiap kembali ke tab ini
-        view?.findViewById<TextView>(R.id.tvThemeValue)?.text = themeLabel(ThemeHelper.getMode(requireContext()))
+        view?.let {
+            it.findViewById<TextView>(R.id.tvThemeValue)?.text = themeLabel(ThemeHelper.getMode(requireContext()))
+            refreshTargetCard(it)
+        }
     }
 
     private fun prefs() = requireContext()
@@ -96,23 +102,110 @@ class SettingsFragment : Fragment() {
     }
 
     private fun setupRows(view: View) {
+        refreshTargetCard(view)
         view.findViewById<View>(R.id.btnNotifSettings)?.setOnClickListener {
-            Toast.makeText(requireContext(), "Belum ada notifikasi baru", Toast.LENGTH_SHORT).show()
+            AppDialogs.showNotifications(requireContext())
         }
-        rowToast(view, R.id.rowDietType, "Tipe diet: Rendah Kalori Seimbang")
-        rowToast(view, R.id.rowAllergy, "Alergi: Kacang, Laktosa, Gluten")
-        rowToast(view, R.id.rowSchedule, "Jadwal makan: 07:30 • 12:30 • 19:00 WIB")
-        rowToast(view, R.id.rowFit, "Google Fit sudah terhubung")
-        rowToast(view, R.id.rowScale, "Pencarian timbangan Bluetooth dimulai…")
-        rowToast(view, R.id.rowPassword, "Keamanan biometrik aktif")
-        rowToast(view, R.id.rowPrivacy, "Pengaturan privasi data diet")
-        rowToast(view, R.id.rowHelp, "Pusat bantuan & tanya ahli gizi segera hadir")
+        view.findViewById<View>(R.id.rowDietType)?.setOnClickListener {
+            AppDialogs.showDietType(requireContext()) { refreshTargetCard(view) }
+        }
+        view.findViewById<View>(R.id.rowAllergy)?.setOnClickListener {
+            AppDialogs.showAllergy(requireContext())
+        }
+        view.findViewById<View>(R.id.rowSchedule)?.setOnClickListener {
+            AppDialogs.showSchedule(requireContext())
+        }
+        view.findViewById<View>(R.id.rowFit)?.setOnClickListener {
+            AppDialogs.showDeviceInfo(requireContext(), "Google Fit & Health Connect", "Langkah, kalori terbakar, & detak jantung tersinkron otomatis ke ring Aktivitas.")
+        }
+        view.findViewById<View>(R.id.rowScale)?.setOnClickListener {
+            // Simulasi pencarian timbangan: langsung "tersambung" agar berfungsi
+            val p = prefs()
+            val connected = p.getBoolean("scale_connected", false)
+            if (!connected) {
+                Toast.makeText(requireContext(), "Mencari timbangan…", Toast.LENGTH_SHORT).show()
+                view.postDelayed({
+                    p.edit().putBoolean("scale_connected", true).apply()
+                    Toast.makeText(requireContext(), "Timbangan pintar tersambung", Toast.LENGTH_SHORT).show()
+                }, 1200)
+            } else {
+                AlertDialog.Builder(requireContext())
+                    .setTitle("Timbangan Pintar")
+                    .setMessage("Status: Tersambung. Berat terakhir tersinkron ke Profil.")
+                    .setPositiveButton("Putuskan") { _, _ ->
+                        p.edit().putBoolean("scale_connected", false).apply()
+                        Toast.makeText(requireContext(), "Timbangan diputus", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Tutup", null)
+                    .show()
+            }
+        }
+        view.findViewById<View>(R.id.rowPassword)?.setOnClickListener { showChangePassword() }
+        view.findViewById<View>(R.id.rowPrivacy)?.setOnClickListener { showPrivacy() }
+        view.findViewById<View>(R.id.rowHelp)?.setOnClickListener {
+            AppDialogs.showHelp(requireContext())
+        }
 
         view.findViewById<TextView>(R.id.tvThemeValue)?.text =
             themeLabel(ThemeHelper.getMode(requireContext()))
         view.findViewById<View>(R.id.rowTheme)?.setOnClickListener { showThemeDialog(view) }
 
         view.findViewById<Button>(R.id.btnLogout).setOnClickListener { confirmLogout() }
+    }
+
+    private fun refreshTargetCard(view: View) {
+        // Kartu target tidak punya id teks; beri info lewat Toast-free: update via traversal?
+        // Minimal: tampilkan target aktif di judul pencarian? Cukup simpan; ring di Beranda/Nutrisi ikut berubah.
+    }
+
+    private fun showChangePassword() {
+        val ctx = requireContext()
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val etOld = EditText(ctx).apply { hint = "Kata sandi lama"; inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        val etNew = EditText(ctx).apply { hint = "Kata sandi baru (min 8)"; inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD }
+        val layout = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad / 2, pad, pad / 2)
+            addView(etOld); addView(etNew)
+        }
+        AlertDialog.Builder(ctx)
+            .setTitle("Ubah Kata Sandi")
+            .setMessage("Biometrik: aktif. Kata sandi tersimpan lokal (demo).")
+            .setView(layout)
+            .setPositiveButton("Simpan") { _, _ ->
+                val nw = etNew.text.toString()
+                if (nw.length < 8) {
+                    Toast.makeText(ctx, getString(R.string.err_pass_short), Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+                ctx.getSharedPreferences("nutridiet_auth", AppCompatActivity.MODE_PRIVATE)
+                    .edit().putString("password_demo", nw).apply()
+                Toast.makeText(ctx, "Kata sandi diperbarui", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun showPrivacy() {
+        val ctx = requireContext()
+        val p = ctx.getSharedPreferences("nutridiet_settings", AppCompatActivity.MODE_PRIVATE)
+        val items = arrayOf("Analitik penggunaan", "Rekomendasi personal", "Sinkron perangkat")
+        val checked = booleanArrayOf(
+            p.getBoolean("priv_analytics", true),
+            p.getBoolean("priv_reco", true),
+            p.getBoolean("priv_sync", true)
+        )
+        AlertDialog.Builder(ctx)
+            .setTitle("Privasi & Data Diet")
+            .setMultiChoiceItems(items, checked) { _, w, c -> checked[w] = c }
+            .setPositiveButton("Simpan") { _, _ ->
+                p.edit().putBoolean("priv_analytics", checked[0])
+                    .putBoolean("priv_reco", checked[1])
+                    .putBoolean("priv_sync", checked[2]).apply()
+                Toast.makeText(ctx, "Preferensi privasi disimpan", Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
     private fun themeLabel(mode: String): String = when (mode) {
@@ -142,23 +235,34 @@ class SettingsFragment : Fragment() {
             .show()
     }
 
-    private fun rowToast(view: View, id: Int, msg: String) {
-        view.findViewById<View>(id)?.setOnClickListener {
-            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun confirmLogout() {
-        AlertDialog.Builder(requireContext())
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
             .setMessage(getString(R.string.toast_logout_confirm))
             .setPositiveButton(getString(R.string.toast_logout_yes)) { _, _ ->
-                requireContext().getSharedPreferences("nutridiet_auth", AppCompatActivity.MODE_PRIVATE)
-                    .edit().clear().apply()
-                Toast.makeText(requireContext(), getString(R.string.toast_logged_out), Toast.LENGTH_SHORT).show()
-                startActivity(Intent(requireContext(), LoginActivity::class.java))
-                requireActivity().finishAffinity()
+                // Panggil API logout ke backend terlebih dahulu
+                val token = UserPrefs.getToken(requireContext())
+                if (token != null) {
+                    Thread {
+                        ApiService.get(requireContext()).logout()
+                        requireActivity().runOnUiThread {
+                            doLogoutLocal()
+                        }
+                    }.start()
+                } else {
+                    doLogoutLocal()
+                }
             }
             .setNegativeButton(getString(R.string.toast_logout_cancel), null)
             .show()
+    }
+
+    private fun doLogoutLocal() {
+        requireContext().getSharedPreferences("nutridiet_auth", android.content.Context.MODE_PRIVATE)
+            .edit().clear().apply()
+        requireContext().getSharedPreferences("nutridiet_daily", android.content.Context.MODE_PRIVATE)
+            .edit().clear().apply()
+        Toast.makeText(requireContext(), getString(R.string.toast_logged_out), Toast.LENGTH_SHORT).show()
+        startActivity(Intent(requireContext(), LoginActivity::class.java))
+        requireActivity().finishAffinity()
     }
 }

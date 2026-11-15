@@ -14,6 +14,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 - Admin dashboard: http://127.0.0.1:8000/admin
   - Email: `admin@nutridiet.id` / Password: `admin123`
 - User demo (password semua): `password123`
+- Tailwind & Chart.js dimuat lewat CDN, jadi tidak perlu Node.js/npm atau build asset.
 
 > HP fisik / emulator Android: ganti `BASE_URL` di `AuthConfig.kt` ke IP LAN kamu,
 > misal `http://192.168.1.5:8000`. Emulator tetap `http://10.0.2.2:8000`.

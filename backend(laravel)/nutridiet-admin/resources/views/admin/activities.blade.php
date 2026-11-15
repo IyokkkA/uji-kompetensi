@@ -20,6 +20,6 @@
 </form>
 </td>
 </tr>
-@empty<tr><td colspan="6" class="p-10 text-center text-slate-400">Belum ada data.</td></tr>@endforelse</tbody>
+@empty<tr><td colspan="7" class="p-10 text-center text-slate-400">Belum ada data.</td></tr>@endforelse</tbody>
 </table><div class="p-4">{{ $logs->links() }}</div></div>
 @endsection

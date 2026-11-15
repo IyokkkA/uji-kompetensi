@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class TrackerController extends Controller
 {
-    public function nutrition(Request $request)
+    public function nutrition()
     {
         $logs = NutritionLog::with('user')->latest('log_date')->latest()
             ->paginate(12)->withQueryString();
@@ -47,7 +47,7 @@ class TrackerController extends Controller
         return back()->with('success', 'Log nutrisi berhasil dihapus.');
     }
 
-    public function activities(Request $request)
+    public function activities()
     {
         $logs = ActivityLog::with('user')->latest('log_date')->latest()
             ->paginate(12)->withQueryString();

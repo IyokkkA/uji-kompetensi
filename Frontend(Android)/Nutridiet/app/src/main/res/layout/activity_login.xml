@@ -6,8 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/surface"
-    android:clipToPadding="false"
     android:fillViewport="true"
+    android:fitsSystemWindows="true"
     android:overScrollMode="never"
     android:paddingStart="20dp"
     android:paddingTop="16dp"
@@ -64,7 +64,8 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:contentDescription="@string/logo_desc"
-                            android:scaleType="centerCrop"
+                            android:adjustViewBounds="true"
+                            android:scaleType="fitCenter"
                             android:src="@drawable/logo_nutridiet" />
                     </com.google.android.material.card.MaterialCardView>
 
@@ -85,18 +86,21 @@
                 </FrameLayout>
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:text="@string/login_title"
                     android:textColor="@color/on_surface"
                     android:textSize="26sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="280dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
                     android:text="@string/login_subtitle"
                     android:textColor="@color/on_surface_variant"
                     android:textSize="14sp" />
@@ -138,8 +142,6 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:text="@string/streak_title"
                     android:textColor="@color/on_surface"
                     android:textSize="12sp"
@@ -149,8 +151,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:text="@string/streak_subtitle"
                     android:textColor="@color/on_surface_variant"
                     android:textSize="12sp" />
@@ -360,7 +360,8 @@
                     android:layout_height="20dp"
                     android:layout_marginStart="8dp"
                     android:contentDescription="@string/btn_login"
-                    android:src="@drawable/ic_arrow_forward" />
+                    android:src="@drawable/ic_arrow_forward"
+                    app:tint="@color/on_primary" />
             </LinearLayout>
         </FrameLayout>
 
@@ -506,52 +507,17 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="wrap_content"
+            <TextView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tagline_holistic"
-                    android:textColor="@color/outline"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="•"
-                    android:textColor="@color/outline"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tagline_private"
-                    android:textColor="@color/outline"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
-                    android:text="•"
-                    android:textColor="@color/outline"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/tagline_relaxed"
-                    android:textColor="@color/outline"
-                    android:textSize="11sp" />
-            </LinearLayout>
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/tagline_all"
+                android:textColor="@color/outline"
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

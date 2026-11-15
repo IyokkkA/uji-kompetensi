@@ -63,6 +63,7 @@
     <string name="tagline_holistic">Kesehatan Holistik</string>
     <string name="tagline_private">Privasi Aman</string>
     <string name="tagline_relaxed">Bebas Tekanan</string>
+    <string name="tagline_all">Kesehatan Holistik • Privasi Aman • Bebas Tekanan</string>
     <string name="toggle_password">Tampilkan atau sembunyikan kata sandi</string>
     <string name="err_identifier_empty">Email atau no. ponsel wajib diisi</string>
     <string name="err_identifier_invalid">Format email tidak valid</string>
@@ -83,7 +84,7 @@
     <string name="w_goal">Target</string>
     <string name="kg">kg</string>
     <string name="remaining">Sisa target: 3.5 kg lagi</string>
-    <string name="pct_done">61% Selesai</string>
+    <string name="pct_done" formatted="false">61% Selesai</string>
     <string name="height_title">Tinggi Badan</string>
     <string name="height_sub">Postur Proporsional</string>
     <string name="cm">cm</string>
@@ -101,7 +102,7 @@
     <string name="device_sub">Google Fit • Smartwatch</string>
     <string name="device_on">Tersambung</string>
     <string name="btn_edit_profile">Edit Profil &amp; Ukuran Tubuh</string>
-    <string name="btn_report">Unduh Laporan Diet Mingguan (PDF)</string>
+    <string name="btn_report">Unduh Laporan Mingguan (PDF)</string>
     <string name="nav_home">Beranda</string>
     <string name="nav_nutrition">Nutrisi</string>
     <string name="nav_activity">Aktivitas</string>
@@ -109,7 +110,7 @@
     <string name="nav_settings">Pengaturan</string>
     <!-- Settings -->
     <string name="settings_sub">Pengaturan</string>
-    <string name="settings_search_hint">Cari preferensi, jadwal, notifikasi…</string>
+    <string name="settings_search_hint">Cari pengaturan…</string>
     <string name="settings_target_title">Target Nutrisi Aktif</string>
     <string name="settings_target_active">Aktif</string>
     <string name="settings_target_sub">1.850 kkal • Rendah Kalori Seimbang • 7 Hari Berturut-turut</string>
@@ -157,7 +158,7 @@
     <string name="toast_logout_cancel">Batal</string>
     <string name="toast_logged_out">Berhasil keluar</string>
     <!-- Home / Beranda -->
-    <string name="home_sub">Home</string>
+    <string name="home_sub">Beranda</string>
     <string name="home_greeting">Halo, Sarah!</string>
     <string name="home_date">Rabu, 24 Mei • Tubuh bugar &amp; berenergi</string>
     <string name="home_streak">12 Hari Beruntun</string>
@@ -208,7 +209,7 @@
     <string name="toast_water_full">Target air harian tercapai 🎉</string>
     <string name="toast_dinner_added">Makan malam dicatat (+450 kkal)</string>
     <!-- Nutrisi -->
-    <string name="nutri_sub">Nutrisi   Nutridiet</string>
+    <string name="nutri_sub">Ringkasan nutrisi</string>
     <string name="nutri_month">Mei 2025</string>
     <string name="nutri_today">Hari Ini</string>
     <string name="nutri_hero_badge">Target Harian Seimbang</string>
@@ -246,7 +247,7 @@
     <string name="settings_theme_system">Ikuti Sistem</string>
     <string name="settings_theme_title">Pilih Tema Tampilan</string>
     <!-- Aktivitas -->
-    <string name="act_sub">Aktivitas   Nutridiet</string>
+    <string name="act_sub">Aktivitas harian</string>
     <string name="act_today">Kamis, 24 Oktober</string>
     <string name="act_today_badge">Hari Ini</string>
     <string name="act_steps_title">Langkah Hari Ini</string>

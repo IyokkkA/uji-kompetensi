@@ -20,6 +20,14 @@ class MainActivity : AppCompatActivity() {
 
     private var currentTab = TAB_HOME
 
+    private fun tabIndex(tab: String): Int = when (tab) {
+        TAB_HOME -> 0
+        TAB_NUTRITION -> 1
+        TAB_ACTIVITY -> 2
+        TAB_SETTINGS -> 3
+        else -> -1
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         ThemeHelper.applySaved(this)
         super.onCreate(savedInstanceState)
@@ -28,7 +36,6 @@ class MainActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.navHome).setOnClickListener { switchTab(TAB_HOME) }
         findViewById<LinearLayout>(R.id.navNutrition).setOnClickListener { switchTab(TAB_NUTRITION) }
         findViewById<LinearLayout>(R.id.navActivity).setOnClickListener { switchTab(TAB_ACTIVITY) }
-        findViewById<LinearLayout>(R.id.navProfile).setOnClickListener { switchTab(TAB_PROFILE) }
         findViewById<LinearLayout>(R.id.navSettings).setOnClickListener { switchTab(TAB_SETTINGS) }
 
         val start = intent.getStringExtra(EXTRA_TAB) ?: TAB_HOME
@@ -51,6 +58,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showTab(tab: String, animate: Boolean) {
+        val prev = currentTab
         currentTab = tab
         val fragment: Fragment = when (tab) {
             TAB_NUTRITION -> NutritionFragment()
@@ -60,8 +68,20 @@ class MainActivity : AppCompatActivity() {
             else -> HomeFragment()
         }
         val tx = supportFragmentManager.beginTransaction()
-        if (animate) {
-            tx.setCustomAnimations(R.anim.tab_enter, R.anim.tab_exit)
+        if (animate && prev != tab) {
+            val dir = tabIndex(tab) - tabIndex(prev)
+            val enter: Int
+            val exit: Int
+            if (dir < 0) {
+                // Pindah ke menu kiri: konten baru masuk dari kiri, lama keluar ke kanan.
+                enter = R.anim.tab_enter_from_left
+                exit = R.anim.tab_exit_to_right
+            } else {
+                // Pindah ke menu kanan: konten baru masuk dari kanan, lama keluar ke kiri.
+                enter = R.anim.tab_enter_from_right
+                exit = R.anim.tab_exit_to_left
+            }
+            tx.setCustomAnimations(enter, exit)
         }
         tx.replace(R.id.nav_host, fragment, tab)
         tx.commit()
@@ -72,7 +92,6 @@ class MainActivity : AppCompatActivity() {
         setItem(currentTab == TAB_HOME, R.id.pillHome, R.id.iconHome, R.id.labelHome)
         setItem(currentTab == TAB_NUTRITION, R.id.pillNutrition, R.id.iconNutrition, R.id.labelNutrition)
         setItem(currentTab == TAB_ACTIVITY, R.id.pillActivity, R.id.iconActivity, R.id.labelActivity)
-        setItem(currentTab == TAB_PROFILE, R.id.pillProfile, R.id.iconProfile, R.id.labelProfile)
         setItem(currentTab == TAB_SETTINGS, R.id.pillSettings, R.id.iconSettings, R.id.labelSettings)
     }
 

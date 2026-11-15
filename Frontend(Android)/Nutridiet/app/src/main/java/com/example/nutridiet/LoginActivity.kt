@@ -15,9 +15,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 class LoginActivity : AppCompatActivity() {
 
@@ -57,13 +54,13 @@ class LoginActivity : AppCompatActivity() {
 
         btnLogin.setOnClickListener { onLoginClicked() }
         findViewById<TextView>(R.id.tvForgotPassword).setOnClickListener {
-            Toast.makeText(this, getString(R.string.toast_forgot_soon), Toast.LENGTH_SHORT).show()
+            AppDialogs.showForgot(this)
         }
         findViewById<FrameLayout>(R.id.btnGoogleLogin).setOnClickListener {
-            Toast.makeText(this, getString(R.string.toast_google_soon), Toast.LENGTH_SHORT).show()
+            AppDialogs.showSocialDemo(this, "Google") { continueAsGuest("Google") }
         }
         findViewById<FrameLayout>(R.id.btnAppleLogin).setOnClickListener {
-            Toast.makeText(this, getString(R.string.toast_apple_soon), Toast.LENGTH_SHORT).show()
+            AppDialogs.showSocialDemo(this, "Apple") { continueAsGuest("Apple") }
         }
         findViewById<TextView>(R.id.tvRegister).setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
@@ -83,27 +80,42 @@ class LoginActivity : AppCompatActivity() {
         if (pass.length < 8) { etPassword.error = getString(R.string.err_pass_short); etPassword.requestFocus(); return }
 
         setLoading(true, getString(R.string.btn_login_loading))
-        doLoginApi(id, pass,
-            onSuccess = { name, token ->
-                // Selalu simpan sesi lokal agar greeting + navigasi jalan
-                // walau backend mati (mode demo uji kompetensi).
-                UserPrefs.saveLogin(this, name ?: id, id, token, cbRemember.isChecked)
-                Handler(Looper.getMainLooper()).post {
-                    setLoading(true, getString(R.string.btn_login_success))
+        Thread {
+            val result = ApiService.get(this).login(id, pass)
+            Handler(Looper.getMainLooper()).post {
+                if (result.success) {
+                    // Simpan sesi ke SharedPreferences
+                    UserPrefs.saveLogin(
+                        this,
+                        result.name ?: id,
+                        id,
+                        result.token,
+                        cbRemember.isChecked
+                    )
+                    // Sinkronisasi profil dari backend (/api/me)
+                    if (result.token != null) {
+                        val me = ApiService.get(this).getMe()
+                        if (me.success && me.data != null) {
+                            val j = me.data!!
+                            val name = j.optString("name", result.name ?: id)
+                            val email = j.optString("email", id)
+                            val goal = j.optString("goal", "weight_loss")
+                            UserPrefs.save(this, name, email, goal, result.token)
+                        }
+                    }
+                    setLoading(false, getString(R.string.btn_login))
                     Toast.makeText(this, getString(R.string.btn_login_success), Toast.LENGTH_SHORT).show()
                     Handler(Looper.getMainLooper()).postDelayed({
-                        setLoading(false, getString(R.string.btn_login))
                         startActivity(Intent(this, MainActivity::class.java))
+                        overridePendingTransition(R.anim.activity_enter, R.anim.activity_exit)
                         finish()
-                    }, 1200)
-                }
-            },
-            onError = { msg ->
-                Handler(Looper.getMainLooper()).post {
+                    }, 800)
+                } else {
                     setLoading(false, getString(R.string.btn_login))
-                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, result.message.ifEmpty { "Gagal masuk" }, Toast.LENGTH_LONG).show()
                 }
-            })
+            }
+        }.start()
     }
 
     private fun setLoading(loading: Boolean, text: String) {
@@ -113,57 +125,11 @@ class LoginActivity : AppCompatActivity() {
         tvLoginLabel.text = text
     }
 
-    private fun doLoginApi(
-        identifier: String, password: String,
-        onSuccess: (name: String?, token: String?) -> Unit,
-        onError: (msg: String) -> Unit
-    ) {
-        Thread {
-            var conn: HttpURLConnection? = null
-            try {
-                val url = URL("${ApiConfig.BASE_URL}/api/login")
-                conn = (url.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    connectTimeout = 8000
-                    readTimeout = 8000
-                    doOutput = true
-                    setRequestProperty("Content-Type", "application/json")
-                    setRequestProperty("Accept", "application/json")
-                }
-                val isEmail = Patterns.EMAIL_ADDRESS.matcher(identifier).matches()
-                val body = JSONObject()
-                    .put(if (isEmail) "email" else "phone", identifier)
-                    .put("password", password)
-                    .toString()
-                conn.outputStream.bufferedWriter().use { it.write(body); it.flush() }
-                val code = conn.responseCode
-                val resp = (if (code in 200..299) conn.inputStream else conn.errorStream)
-                    .bufferedReader().use { it.readText() }
-                if (code in 200..299) {
-                    val j = try { JSONObject(resp) } catch (_: Exception) { JSONObject() }
-                    val name = if (j.isNull("name")) null else j.optString("name")
-                    val token = if (j.isNull("token")) null else j.optString("token")
-                    onSuccess(name, token)
-                } else {
-                    val msg = try { JSONObject(resp).optString("message", resp.take(200)) }
-                    catch (_: Exception) { resp.take(200) }
-                    if (code == 404 && resp.contains("<", ignoreCase = true)) {
-                        onSuccess(null, null) // backend belum ada -> demo lokal
-                    } else {
-                        onError(msg.ifEmpty { "Gagal masuk ($code)" })
-                    }
-                }
-            } catch (_: java.net.ConnectException) {
-                onSuccess(null, null) // demo lokal saat backend mati
-            } catch (_: java.io.IOException) {
-                onSuccess(null, null) // timeout / unknown host / cleartext -> demo lokal
-            } catch (_: Exception) {
-                // Backend (laravel) belum ada di repo, jadi anggap demo lokal
-                // agar login tetap bisa masuk ke Beranda.
-                onSuccess(null, null)
-            } finally {
-                conn?.disconnect()
-            }
-        }.start()
+    private fun continueAsGuest(provider: String) {
+        UserPrefs.saveLogin(this, "Pengguna $provider", "guest_${provider.lowercase()}@nutridiet.id", null, true)
+        Toast.makeText(this, getString(R.string.btn_login_success), Toast.LENGTH_SHORT).show()
+        startActivity(Intent(this, MainActivity::class.java))
+        overridePendingTransition(R.anim.activity_enter, R.anim.activity_exit)
+        finish()
     }
 }

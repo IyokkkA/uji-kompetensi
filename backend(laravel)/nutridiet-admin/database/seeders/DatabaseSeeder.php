@@ -21,6 +21,9 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
+        // Seed master data makanan
+        $this->call(FoodSeeder::class);
+
         $names = [
             ['Ayu Lestari', 'ayu.lestari@gmail.com', 'weight_loss'],
             ['Budi Santoso', 'budi.santoso@gmail.com', 'healthy_bulk'],
@@ -67,11 +70,12 @@ class DatabaseSeeder extends Seeder
         foreach ($names as $i => [$name, $email, $goal]) {
             $user = User::firstOrCreate(['email' => $email], [
                 'name' => $name,
-                'phone' => '0812' . str_pad((string) (1000000 + $i * 137913), 7, '0', STR_PAD_LEFT),
+                'phone' => '0812'.str_pad((string) (1000000 + $i * 137913), 7, '0', STR_PAD_LEFT),
                 'password' => Hash::make('password123'),
                 'goal' => $goal,
                 'height_cm' => rand(155, 180),
                 'weight_kg' => rand(480, 950) / 10,
+                'target_weight' => $goal === 'weight_loss' ? rand(450, 800) / 10 : ($goal === 'healthy_bulk' ? rand(700, 950) / 10 : rand(550, 800) / 10),
                 'target_calories' => $goal === 'healthy_bulk' ? 2300 : ($goal === 'weight_loss' ? 1650 : 1850),
                 'water_target' => rand(2000, 3000),
                 'status' => $i % 9 === 8 ? 'inactive' : 'active',

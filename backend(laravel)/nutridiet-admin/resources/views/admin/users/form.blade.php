@@ -1,8 +1,3 @@
-@extends('layouts.admin')
-@section('title', isset($user) ? 'Edit User' : 'Tambah User')
-@section('subtitle', 'Kelola data user NutriDiet')
-
-@section('content')
 <div class="bg-white rounded-2xl border shadow-sm p-6 max-w-2xl">
 <form method="POST" action="{{ isset($user) ? "/admin/users/{$user->id}" : '/admin/users' }}" class="grid grid-cols-2 gap-4">@csrf @if(isset($user)) @method('PUT') @endif
   <div class="col-span-2 sm:col-span-1"><label class="text-sm font-bold">Nama</label><input name="name" required value="{{ old('name', $user->name ?? '') }}" class="mt-1 w-full border rounded-xl px-4 py-2.5 text-sm"></div>
@@ -25,4 +20,3 @@
   <a href="/admin/users" class="bg-slate-100 font-bold px-6 py-2.5 rounded-xl text-sm">Batal</a></div>
 </form>
 </div>
-@endsection
