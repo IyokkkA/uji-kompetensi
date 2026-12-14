@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Uji Sidang — NutriDiet (Android)</title>
+<style>
+  :root{
+    --bg:#0f1512; --panel:#161f1a; --panel2:#1c2721; --line:#2a3a31;
+    --ink:#e8f1ea; --muted:#9fb3a6; --green:#7ee2a8; --red:#ff6b6b;
+    --amber:#ffc857; --ink-strong:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:18px;padding:28px;
+    background:radial-gradient(1200px 400px at 10% -20%,#1d3327,transparent),var(--panel)}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--green);margin:0 0 10px}
+  h1{margin:0 0 6px;font-size:32px;line-height:1.15;color:var(--ink-strong)}
+  h1 small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:8px}
+  .stamp{display:inline-block;margin-top:18px;padding:8px 14px;border-radius:10px;
+    border:1px solid #6b2a2a;background:#2a1414;color:var(--red);font-weight:700;letter-spacing:.04em}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:12px;color:var(--muted)}
+  .meta span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#121a16}
+  h2{font-size:20px;margin:40px 0 6px;color:var(--ink-strong)}
+  h2 .n{color:var(--green);font-variant-numeric:tabular-nums;margin-right:8px}
+  h3{font-size:15px;margin:0 0 6px;color:var(--ink-strong)}
+  p{margin:8px 0;color:var(--ink)}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+  .card b{display:block;margin-bottom:6px}
+  .ok{border-left:3px solid var(--green)}
+  .bad{border-left:3px solid var(--red)}
+  .warn{border-left:3px solid var(--amber)}
+  figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  figure img{display:block;width:100%;height:auto;max-height:760px;object-fit:contain;object-position:top;background:#0b100d}
+  figcaption{padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .finding{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start;margin-top:16px}
+  @media(max-width:760px){.finding{grid-template-columns:1fr}}
+  .finding .text p{margin:6px 0}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px;
+    border:1px solid var(--line);color:var(--muted)}
+  .tag.p0{background:#2a1414;border-color:#6b2a2a;color:#ff9b9b}
+  .tag.p1{background:#2a2314;border-color:#6b5a2a;color:#ffd98a}
+  .tag.p2{background:#14221a;border-color:#2a4a35;color:#9fe8bd}
+  code{background:#0b100d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;color:#cfe9d8}
+  blockquote{margin:16px 0;padding:14px 18px;border-left:3px solid var(--red);background:#1a1212;
+    border-radius:0 12px 12px 0;color:#ffd7d7;font-style:italic}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  td.c{text-align:center;white-space:nowrap}
+  .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+  .score div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel)}
+  .score b{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .score span{font-size:26px;font-weight:800;color:var(--ink-strong)}
+  .score span.r{color:var(--red)} .score span.a{color:var(--amber)} .score span.g{color:var(--green)}
+  ol.steps{padding-left:22px} ol.steps li{margin:8px 0}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">Berita Acara Uji Fungsional &amp; Kode</p>
+  <h1>NutriDiet — Aplikasi Pencatat Gizi Android
+    <small>Diuji dari proses dingin (cold start) sampai tujuan akhir: mencatat makanan, air, aktivitas, dan melihat laporan.</small>
+  </h1>
+  <div class="stamp">PUTUSAN: BELUM LAYAK SEBAGAI PRODUK — LAYAK SEBAGAI TUGAS AKHIR BERSYARAT PERBAIKAN</div>
+  <div class="meta">
+    <span>Emulator Android 1080×2400</span>
+    <span>APK debug 76,4 MB dipasang bersih</span>
+    <span>Backend Laravel dimatikan sengaja (curl = 000)</span>
+    <span>79 unit test: lulus</span>
+    <span>Tanggal uji: 30 Nov 2026, 07.23–07.31</span>
+  </div>
+</header>
+
+<h2><span class="n">01</span>Ringkasan putusan</h2>
+<p class="sub">Cakupan fitur di atas kertas besar. Yang diuji di perangkat: jalur masuk, wizard, perhitungan, pencatatan, dan penyimpanan.</p>
+<div class="grid">
+  <div class="card ok"><b>Yang benar-benar bekerja</b>
+    Data tersimpan di perangkat setelah aplikasi dimatikan paksa (166 kcal tetap ada), penyandian AES-GCM Android Keystore, batas kalori aman (1.500/1.200), premium dijaga server, R8 + signing rilis, 79 unit test hijau.</div>
+  <div class="card bad"><b>Yang mematikan produk</b>
+    Aplikasi tidak bisa dibuka tanpa server; dua mesin perhitungan menghasilkan dua target kalori berbeda untuk user yang sama; tombol minus bertuliskan “+”; mode offline hanya 7 makanan contoh.</div>
+  <div class="card warn"><b>Yang tidak boleh diklaim di sidang</b>
+    “12 bahasa” (10 bahasa 27–29%), “AI camera” (ML Kit image labeler), “offline-first” (gerbang login di setiap peluncuran), “teruji di perangkat” (ekspor PDF belum pernah dijalankan).</div>
+</div>
+
+<h2><span class="n">02</span>Bukti uji, urut kejadian</h2>
+
+<div class="finding">
+  <figure><img src="img/01-login.png" alt="Layar login dengan dua pesan galat merah">
+    <figcaption>Layar pertama yang dilihat penguji. Server mati → dua pesan merah sekaligus, tombol “Masuk Sekarang” tetap aktif.</figcaption></figure>
+  <div class="text">
+    <h3>2.1 Layar pertama adalah dinding, bukan aplikasi</h3>
+    <p><span class="tag p0">P0</span> Pada peluncuran bersih, aplikasi berhenti di <code>LoginActivity</code>. Tidak ada tombol “lanjut tanpa akun”. Pemeriksaan server berjalan otomatis sehingga pengguna disambut kalimat gagal sebelum menyentuh apa pun.</p>
+    <p>Galat lama tidak pernah dibersihkan: setelah mengetik, layar menampilkan <b>dua</b> pesan merah sekaligus (“Tidak dapat menyambung…” di atas, “Email dan kata sandi wajib diisi” di bawah) — keduanya saling bertentangan.</p>
+    <p>Email <code>abc</code> diterima dan langsung dikirim ke jaringan. Tidak ada validasi format surel, tidak ada galat per-kolom.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/02-offline.png" alt="Tombol Masuk tanpa akun offline muncul setelah login gagal">
+    <figcaption>Tombol “Masuk tanpa akun (offline)” hanya muncul setelah login gagal.</figcaption></figure>
+  <div class="text">
+    <h3>2.2 “Mode offline” adalah jalan rahasia</h3>
+    <p><span class="tag p0">P0</span> Tombol offline baru dirender di blok <code>onFailure</code>. Artinya pengguna harus <b>mengisi formulir dengan data palsu lalu gagal</b> untuk bisa masuk ke aplikasinya sendiri.</p>
+    <p>Saya menguji cold start dua kali: setiap peluncuran kembali ke layar login. Tidak ada penanda “tamu”. Jadi “offline-first” yang ditulis di dokumen tidak berlaku untuk peluncuran aplikasi — hanya untuk penyimpanan data.</p>
+    <p class="sub">Perbaikan termurah: tombol offline selalu tampil, dan status tamu disimpan permanen.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/03-onboarding.png" alt="Wizard onboarding berisi data contoh">
+    <figcaption>Wizard langsung terisi: “Pengguna Nutridiet”, umur 29, pria — data contoh yang terlihat seperti data pengguna.</figcaption></figure>
+  <div class="text">
+    <h3>2.3 Data tubuh palsu yang berlagak nyata</h3>
+    <p><span class="tag p1">P1</span> Tinggi 175, berat 68,5, target 65, olahraga 45 menit sudah terisi. Pengguna cukup menekan “Lanjut” tiga kali dan mendapat program gizi yang dihitung dari tubuh orang lain.</p>
+    <p><span class="tag p1">P1</span> Valideri rentang menyedot input secara senyap: umur <code>5</code> diabaikan dan nilai lama dipakai kembali tanpa pesan. Baru di langkah berikutnya muncul toast, bukan galat di kolom.</p>
+    <p><span class="tag p1">P1</span> <code>step</code> tidak disimpan di <code>onSaveInstanceState</code>. Rotasi layar di langkah 2 melempar pengguna kembali ke langkah 1.</p>
+    <p><span class="tag p2">P2</span> Tombol “Lanjut” menempel ke kanan karena “Kembali” berstatus <code>INVISIBLE</code> tetapi tetap memakan lebar.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/04-plan.png" alt="Layar rencana program 1.630 kcal">
+    <figcaption>Rencana program: 1.630 kcal, protein 123 g, karbo 174 g, lemak 49 g.</figcaption></figure>
+  <div class="text">
+    <h3>2.4 DUA mesin hitung, DUA jawaban</h3>
+    <p><span class="tag p0">P0</span> Sepuluh detik setelah layar ini, Beranda menampilkan <b>1.703 kcal</b> dengan karbo <b>196 g</b> dan lemak <b>47 g</b> untuk profil yang sama.</p>
+    <p>Penyebabnya bukan pembulatan: <code>ProgramPlanner</code> memakai NEAT (faktor profesi) + EAT (hari × menit × 6,5 kkal), sedangkan <code>NutritionMath.calorieTarget()</code> yang dipakai Beranda memakai <code>profesi × ActivityLevel.factor</code> yang sama sekali lain. Dua sumber kebenaran untuk angka yang paling penting di aplikasi gizi.</p>
+    <p><span class="tag p1">P1</span> Label profil “Turunkan Berat Badan (-500 kcal/hari)” juga hardcode, sedangkan laju 0,5 kg/minggu sebenarnya −550 kkal/hari.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/05-beranda.png" alt="Beranda dengan angka 1.703 kcal tiga kali">
+    <figcaption>Beranda: 1.703 kcal muncul tiga kali, kartu terakhir terpotong navigasi bawah.</figcaption></figure>
+  <div class="text">
+    <h3>2.5 Beranda yang mengulang satu angka tiga kali</h3>
+    <p><span class="tag p2">P2</span> Sisa kalori ditulis di subjudul, di dalam cincin, dan di kartu “Anggaran hari ini”. Satu fakta, tiga tempat, nol informasi tambahan.</p>
+    <p><span class="tag p1">P1</span> Kartu cincin air/langkah/terbakar terpotong oleh bottom navigation dan tertutup FAB kamera. Informasi yang menjadi alasan aplikasi ini ada justru tidak terbaca tanpa menggulir.</p>
+    <p><span class="tag p2">P2</span> Sapaan “Selamat pagi, <b>Pengguna</b>!” berasal dari nama bawaan, bukan nama orang. Titik carousel (5 titik) tidak menjelaskan apa pun.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/06-makanan.png" alt="Daftar makanan mode offline 7 contoh">
+    <figcaption>“Mode offline · 7 makanan contoh” — seluruh inti produk bergantung server.</figcaption></figure>
+  <div class="text">
+    <h3>2.6 Inti produk mati tanpa server</h3>
+    <p><span class="tag p0">P0</span> Katalog daring diklaim 3.861 item; saat offline tersisa 7 item contoh. Pencarian, kamera AI, dan pindai barcode semuanya memanggil API. Tanpa PC yang hidup, aplikasi gizi ini tidak bisa dipakai mencatat makanan nyata.</p>
+    <p><span class="tag p2">P2</span> Baris daftar tidak punya affordance (tanpa chevron, tanpa tombol “+”), chip keempat terpotong, dan tidak ada legenda untuk singkatan P/K/L.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/07-detail.png" alt="Sheet detail makanan dengan dua tombol plus">
+    <figcaption>Tombol kiri mengurangi porsi, tetapi bertuliskan “+”.</figcaption></figure>
+  <div class="text">
+    <h3>2.7 Tombol minus bertuliskan plus</h3>
+    <p><span class="tag p0">P0</span> Di <code>sheet_food_detail.xml</code> kedua tombol memakai <code>@string/s_teks_2</code> = “+”. Secara fungsi kiri mengurangi, secara tampilan ia menambah. Ini terjadi di layar yang paling sering dipakai.</p>
+    <p><span class="tag p1">P1</span> Format angka tidak konsisten: daftar menulis <code>K 8.5 · L 14.7</code>, sheet menulis <code>4 g / 35 g / 1 g</code> (hasil pembulatan), Beranda menulis <code>3,5 g</code>, Profil menulis <code>68,5</code> tetapi BMI <code>22.4</code>.</p>
+    <p><span class="tag p2">P2</span> “Bagian dari target harian 1.703 kcal” memakai titik ribuan sementara desimal memakai titik juga — dua arti untuk satu karakter.</p>
+  </div>
+</div>
+
+<div class="finding">
+  <figure><img src="img/08-profil.png" alt="Profil tamu dengan FAB menutupi menu">
+    <figcaption>Profil tamu: “Belum masuk akun”, FAB kamera menutupi baris menu, BMI 22.4 vs berat 68,5.</figcaption></figure>
+  <div class="text">
+    <h3>2.8 Profil: ikon rusak dan FAB yang menabrak menu</h3>
+    <p><span class="tag p1">P1</span> FAB kamera dipasang di root konten setiap tab, sehingga menutupi baris menu terakhir di Profil dan kartu cincin di Beranda. FAB di layar pengaturan juga tidak punya alasan keberadaan.</p>
+    <p><span class="tag p2">P2</span> Ada glyph gelap rusak di bawah baris email, kartu “Berat Badan” memuat spinner padahal angkanya sudah ada, dan “Diperbarui 30 Nov 2026” hanya membaca jam perangkat.</p>
+  </div>
+</div>
+
+<h2><span class="n">03</span>Tabel temuan</h2>
+<table>
+<thead><tr><th>#</th><th>Temuan</th><th class="c">Tingkat</th><th>Bukti</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Tombol masuk offline hanya muncul setelah login gagal; setiap cold start kembali ke login</td><td class="c">P0</td><td>Uji 2× restart</td></tr>
+<tr><td>2</td><td>Target kalori &amp; makro berbeda antara layar Program dan Beranda (1.630 vs 1.703 kkal; karbo 174 vs 196 g)</td><td class="c">P0</td><td>2 tangkapan layar, 10 detik berjarak</td></tr>
+<tr><td>3</td><td><code>btnQtyMinus</code> menampilkan “+”</td><td class="c">P0</td><td>XML + layar</td></tr>
+<tr><td>4</td><td>Katalog offline hanya 7 item contoh; pencarian, AI, barcode butuh server</td><td class="c">P0</td><td>Layar Makanan</td></tr>
+<tr><td>5</td><td>Data tubuh contoh (29 th/175 cm/68,5 kg) dianggap data pengguna</td><td class="c">P1</td><td>Wizard langkah 1–3</td></tr>
+<tr><td>6</td><td>Validasi rentang membuang input tanpa pesan; umur 5 → tetap 29</td><td class="c">P1</td><td><code>readNumbers()</code></td></tr>
+<tr><td>7</td><td>Langkah wizard hilang saat rotasi (tanpa <code>onSaveInstanceState</code>)</td><td class="c">P1</td><td>Kode</td></tr>
+<tr><td>8</td><td>Galat lama tidak dibersihkan; dua pesan merah bertentangan</td><td class="c">P1</td><td>Layar login</td></tr>
+<tr><td>9</td><td>Email tanpa validasi format (<code>abc</code> diterima dan dikirim)</td><td class="c">P1</td><td>Uji input</td></tr>
+<tr><td>10</td><td>Format angka campur: <code>68,5</code> vs <code>22.4</code>; <code>3,5 g</code> vs <code>4 g</code></td><td class="c">P1</td><td>Profil, Beranda, sheet</td></tr>
+<tr><td>11</td><td>Label “-500 kcal/hari” hardcode, perhitungan sebenarnya −550</td><td class="c">P1</td><td><code>strings.xml</code> 452</td></tr>
+<tr><td>12</td><td>FAB kamera menutupi konten di setiap tab</td><td class="c">P1</td><td>Beranda, Profil</td></tr>
+<tr><td>13</td><td>Kunci aplikasi: PIN 4 angka dengan SHA-256 cepat (bukan PBKDF2/Argon2) — 10.000 kombinasi</td><td class="c">P1</td><td><code>AppLock.kt</code></td></tr>
+<tr><td>14</td><td>Dokumen tidak akurat: runbook “66 unit test”, dokumen lain “79”; i18n “863 string/557 en”, aktual 856/555</td><td class="c">P1</td><td>Hitung ulang</td></tr>
+<tr><td>15</td><td>Teks Indonesia tertanam di Kotlin (19+ di Login saja) meski aturan i18n mewajibkannya di <code>strings.xml</code></td><td class="c">P2</td><td>grep</td></tr>
+<tr><td>16</td><td>0 ViewModel, 0 Fragment, 452 <code>findViewById</code>, 88 <code>Thread</code> manual, klien API 887 baris</td><td class="c">P2</td><td>grep</td></tr>
+<tr><td>17</td><td><code>ImageLabeler</code> dibuat tiap analisis dan tidak pernah <code>close()</code></td><td class="c">P2</td><td><code>AiCameraActivity</code></td></tr>
+<tr><td>18</td><td>Ekspor PDF belum pernah dijalankan di perangkat (diakui di dokumen sendiri)</td><td class="c">P2</td><td><code>form-dan-ekspor.md</code></td></tr>
+<tr><td>19</td><td><code>applicationId = com.example.nutridietapp</code>, versionCode 1, base URL <code>127.0.0.1</code> + <code>adb reverse</code></td><td class="c">P2</td><td><code>build.gradle.kts</code></td></tr>
+<tr><td>20</td><td><code>PremiumStore</code> memakai SharedPreferences biasa, bukan SecurePrefs seperti data lain</td><td class="c">P2</td><td><code>PremiumStore.kt</code></td></tr>
+</tbody>
+</table>
+
+<h2><span class="n">04</span>Kartu nilai</h2>
+<div class="score">
+  <div><b>Kelengkapan fitur</b><span class="g">A−</span></div>
+  <div><b>Kebenaran angka</b><span class="r">E</span></div>
+  <div><b>Alur pengguna</b><span class="r">D</span></div>
+  <div><b>Ketahanan offline</b><span class="a">C−</span></div>
+  <div><b>Arsitektur</b><span class="a">C</span></div>
+  <div><b>Keamanan</b><span class="a">B−</span></div>
+  <div><b>Pengujian</b><span class="a">C+</span></div>
+  <div><b>Dokumentasi</b><span class="a">B</span></div>
+</div>
+
+<h2><span class="n">05</span>Kutipan penilaian</h2>
+<blockquote>“Anda membuat aplikasi gizi yang tidak bisa dipakai mencatat gizi tanpa laptop Anda menyala. Itu bukan offline-first, itu remote control.”</blockquote>
+<blockquote>“Dua layar berjarak satu ketukan memberi dua target kalori berbeda. Kalau angkanya saja tidak sepakat, mengapa saya harus percaya pada laporan PDF-nya?”</blockquote>
+<blockquote>“Tombol minus Anda bertuliskan plus. Ini bukan bug kosmetik; ini tanda bahwa layar terpenting tidak pernah diuji dengan mata manusia.”</blockquote>
+<blockquote>“Dokumen Anda menyebut 12 bahasa. Saya menghitung 10 bahasa yang 27% — itu bukan terjemahan, itu janji.”</blockquote>
+<blockquote>“AI Camera Anda adalah <i>image labeler</i> 500 kelas milik Google yang hasilnya dipakai sebagai kata kunci pencarian. Sebut saja begitu di sidang, dan Anda akan dihargai karena jujur.”</blockquote>
+
+<h2><span class="n">06</span>Yang harus dibereskan sebelum sidang (urut dampak)</h2>
+<ol class="steps">
+  <li><b>Satu mesin hitung.</b> Buang salah satu: jadikan <code>ProgramPlanner.build()</code> satu-satunya sumber, lalu <code>calorieTarget()</code> memanggilnya. Uji dengan satu profil, satu angka.</li>
+  <li><b>Buka gerbang login.</b> Tombol “Masuk tanpa akun” selalu tampil; simpan <code>guest_mode</code>; splash membaca penanda itu.</li>
+  <li><b>Ganti ikon minus</b> menjadi “−” (buat <code>s_teks_minus</code>), dan beri batas minimum 0,5 porsi yang terlihat.</li>
+  <li><b>Isi katalog offline</b> minimal 200 item kurasi di <code>FoodCatalog</code> agar pencarian dasar hidup tanpa server.</li>
+  <li><b>Kosongkan data contoh di wizard</b>: kolom kosong + hint, dan galat per kolom (<code>setError</code>).</li>
+  <li><b>Perbaiki FAB</b>: pindahkan ke dalam layout tiap tab atau tambahkan <code>paddingBottom</code> konten setinggi FAB.</li>
+  <li><b>Samakan format angka</b> lewat satu helper <code>Num.format(value, decimals)</code> dan pakai di semua layar.</li>
+  <li><b>Perbarui dokumen</b> (66/79 test, 863/856 string, 557/555) atau hapus angka yang tidak bisa dipertahankan.</li>
+</ol>
+
+<footer>
+  Laporan ini dibuat dari uji langsung pada emulator (bukan dari membaca kode saja): instalasi APK debug, 8 tangkapan layar, 79 unit test dijalankan ulang, serta pembacaan kode sumber untuk penyebabnya.
+  Semua temuan dapat direproduksi; langkah reproduksi ada pada bagian bukti.
+</footer>
+</div>
+</body>
+</html>

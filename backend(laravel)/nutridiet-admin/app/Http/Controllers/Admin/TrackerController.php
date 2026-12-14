@@ -3,18 +3,41 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ActivityLog;
 use App\Models\NutritionLog;
 use Illuminate\Http\Request;
 
 class TrackerController extends Controller
 {
-    public function nutrition()
+    /**
+     * Daftar log makanan/minuman.
+     *
+     * Filter: kata kunci (nama user / nama makanan), rentang tanggal, dan meal_type.
+     * Sebelumnya tabel hanya menampilkan semua data terbaru tanpa cara menyaring, jadi
+     * mencari satu catatan user di antara ribuan baris tidak mungkin.
+     */
+    public function nutrition(Request $request)
     {
-        $logs = NutritionLog::with('user')->latest('log_date')->latest()
+        $q = trim((string) $request->query('q'));
+        $from = $request->query('from');
+        $to = $request->query('to');
+        $meal = $request->query('meal');
+
+        $logs = NutritionLog::with('user')
+            ->when($q !== '', fn ($query) => $query->where(function ($w) use ($q) {
+                $w->where('food_name', 'like', "%{$q}%")
+                    ->orWhereHas('user', fn ($u) => $u->where('name', 'like', "%{$q}%")
+                        ->orWhere('email', 'like', "%{$q}%"));
+            }))
+            ->when($from, fn ($query) => $query->whereDate('log_date', '>=', $from))
+            ->when($to, fn ($query) => $query->whereDate('log_date', '<=', $to))
+            ->when($meal, fn ($query) => $query->where('meal_type', $meal))
+            ->latest('log_date')->latest('id')
             ->paginate(12)->withQueryString();
 
-        return view('admin.nutrition', compact('logs'));
+        $meals = NutritionLog::query()->select('meal_type')->distinct()->orderBy('meal_type')
+            ->pluck('meal_type')->filter()->values();
+
+        return view('admin.nutrition', compact('logs', 'q', 'from', 'to', 'meal', 'meals'));
     }
 
     public function nutritionEdit(NutritionLog $log)
@@ -47,39 +70,4 @@ class TrackerController extends Controller
         return back()->with('success', 'Log nutrisi berhasil dihapus.');
     }
 
-    public function activities()
-    {
-        $logs = ActivityLog::with('user')->latest('log_date')->latest()
-            ->paginate(12)->withQueryString();
-
-        return view('admin.activities', compact('logs'));
-    }
-
-    public function activitiesEdit(ActivityLog $log)
-    {
-        return view('admin.activities-edit', compact('log'));
-    }
-
-    public function activitiesUpdate(Request $request, ActivityLog $log)
-    {
-        $data = $request->validate([
-            'log_date' => 'required|date',
-            'activity_type' => 'required|string|max:100',
-            'duration_min' => 'required|integer|min:0|max:1440',
-            'calories_burned' => 'required|integer|min:0|max:10000',
-            'steps' => 'nullable|integer|min:0|max:100000',
-            'notes' => 'nullable|string|max:1000',
-        ]);
-
-        $log->update($data);
-
-        return redirect('/admin/activities')->with('success', 'Log aktivitas berhasil diperbarui.');
-    }
-
-    public function activitiesDestroy(ActivityLog $log)
-    {
-        $log->delete();
-
-        return back()->with('success', 'Log aktivitas berhasil dihapus.');
-    }
 }

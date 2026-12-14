@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Foto profil bawaan untuk pengguna yang belum mengunggah foto.
+    Sengaja dibuat lingkaran penuh supaya tetap terlihat rapi di dalam bingkai bulat.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#DCEBE0"
+        android:pathData="M48,48m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+    <path
+        android:fillColor="#8FB49C"
+        android:pathData="M48,26a12,12 0,1 0,0 24a12,12 0,1 0,0 -24z" />
+    <path
+        android:fillColor="#8FB49C"
+        android:pathData="M48,54c-13.3,0 -24,7.8 -24,17.4V76h48v-4.6C72,61.8 61.3,54 48,54z" />
+</vector>

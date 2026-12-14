@@ -67,6 +67,8 @@
         <textarea name="description" rows="2">{{ old('description', $food->description) }}</textarea>
       </div>
 
+      @include('admin.foods._packaged')
+
       <div class="md:col-span-2 flex items-center gap-2">
         <input name="is_active" type="checkbox" value="1" {{ old('is_active', $food->is_active) ? 'checked' : '' }}
           class="rounded text-green-600 focus:ring-green-500">

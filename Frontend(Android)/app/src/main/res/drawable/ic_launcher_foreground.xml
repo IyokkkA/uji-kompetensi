@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Logo Nutridiet: sehelai daun putih di atas hijau merek.
+
+    Digambar sebagai vektor supaya tetap tajam di semua ukuran. Isinya dijaga di dalam
+    area aman 66dp dari 108dp, jadi tidak terpotong oleh topeng ikon bulat/persegi.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Badan daun -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M69.5,33.5C53.5,36 41.5,50.5 37.5,75C63.5,71.5 75.5,52.5 69.5,33.5Z" />
+
+    <!-- Tulang daun -->
+    <path
+        android:pathData="M39,73C47,62.5 56.5,48.5 66.5,37.5"
+        android:strokeColor="#2B674C"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+
+    <!-- Tangkai -->
+    <path
+        android:pathData="M39.5,71.5C37.5,78 36,83 35.5,87"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+</vector>

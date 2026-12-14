@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Satu baris makanan di katalog: nama besar + rincian gizi di bawahnya.
+  Tanpa ikon/gambar/emoji — ruangnya dipakai untuk angka yang benar-benar dibaca
+  pengguna saat memilih makanan.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/tvFoodName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/on_surface"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        tools:text="Nasi Putih" />
+
+    <TextView
+        android:id="@+id/tvFoodMacros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/on_surface_variant"
+        android:textSize="13sp"
+        tools:text="180 kcal · P 3g · K 40g · L 0g · per 100 g" />
+</LinearLayout>

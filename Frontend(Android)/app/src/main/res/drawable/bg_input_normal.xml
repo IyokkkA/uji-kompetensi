@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar kolom isian (belum disentuh). Sebelumnya EditText memakai garis bawah
+     bawaan Android sehingga formulir terlihat seperti aplikasi contoh. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/surface_container_high" />
+    <corners android:radius="14dp" />
+    <stroke android:width="1dp" android:color="@color/outline_variant" />
+</shape>

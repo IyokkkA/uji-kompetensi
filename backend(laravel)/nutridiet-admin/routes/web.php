@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminFoodController;
+use App\Http\Controllers\Admin\AdminBpomController;
+use App\Http\Controllers\Admin\AdminPlanOrderController;
+use App\Http\Controllers\Admin\AdminCommunityController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\TrackerController;
 use App\Http\Controllers\Admin\UserController;
@@ -33,4 +36,28 @@ Route::prefix('admin')->middleware('admin')->group(function () {
     Route::put('/foods/{food}', [AdminFoodController::class, 'update'])->name('admin.foods.update');
     Route::delete('/foods/{food}', [AdminFoodController::class, 'destroy'])->name('admin.foods.destroy');
     Route::post('/foods/{food}/toggle-status', [AdminFoodController::class, 'toggleStatus'])->name('admin.foods.toggle');
+
+    // Katalog BPOM (fakta pendaftaran, bukan nilai gizi)
+    Route::get('/bpom', [AdminBpomController::class, 'index'])->name('admin.bpom.index');
+    Route::post('/bpom/{item}/link', [AdminBpomController::class, 'link'])->name('admin.bpom.link');
+
+    // Pesanan paket premium (konfirmasi pembayaran manual)
+    Route::get('/plans', [AdminPlanOrderController::class, 'index'])->name('admin.plans.index');
+    // Kuasa admin: mencabut status premium seorang pengguna.
+    Route::post('/plans/user/{user}/cancel', [AdminPlanOrderController::class, 'cancelPremium'])->name('admin.plans.cancel');
+
+    // Laporan chat komunitas: mute, ban, atau abaikan
+    Route::get('/community', [AdminCommunityController::class, 'index'])->name('admin.community.index');
+    Route::post('/community/{report}/mute', [AdminCommunityController::class, 'mute'])->name('admin.community.mute');
+    Route::post('/community/{report}/ban', [AdminCommunityController::class, 'ban'])->name('admin.community.ban');
+    Route::post('/community/{report}/dismiss', [AdminCommunityController::class, 'dismiss'])->name('admin.community.dismiss');
+    Route::post('/community/user/{user}/release', [AdminCommunityController::class, 'release'])->name('admin.community.release');
+
+    // Log makanan & aktivitas pengguna.
+    // Controller dan view-nya sudah ada sejak awal, tetapi route-nya belum pernah
+    // didaftarkan sehingga menu ini tidak bisa dibuka sama sekali (halaman 404).
+    Route::get('/nutrition', [TrackerController::class, 'nutrition'])->name('admin.nutrition.index');
+    Route::get('/nutrition/{log}/edit', [TrackerController::class, 'nutritionEdit'])->name('admin.nutrition.edit');
+    Route::put('/nutrition/{log}', [TrackerController::class, 'nutritionUpdate'])->name('admin.nutrition.update');
+    Route::delete('/nutrition/{log}', [TrackerController::class, 'nutritionDestroy'])->name('admin.nutrition.destroy');
 });

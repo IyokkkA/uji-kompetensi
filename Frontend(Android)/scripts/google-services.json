@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "991737162570",
+    "project_id": "nutridiet-d12f6",
+    "storage_bucket": "nutridiet-d12f6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:991737162570:android:b5873af516291408492fb3",
+        "android_client_info": {
+          "package_name": "com.example.nutridietapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "991737162570-opmc9d1jisfcd526l5m79di6egbc6bio.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nutridietapp",
+            "certificate_hash": "e129be8a734d4a3f02346d021620eef5984b056a"
+          }
+        },
+        {
+          "client_id": "991737162570-rdgrlc7rekrr1o5ie34tipl2f35lcvjh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQmgMMCVSoQZzpPn9FXYxfbDWfZu46ECw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "991737162570-rdgrlc7rekrr1o5ie34tipl2f35lcvjh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

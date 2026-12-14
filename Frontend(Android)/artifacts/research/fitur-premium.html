@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitur Premium Nutridiet</title>
+<style>
+  :root{
+    --bg:#f6f8f6; --surface:#fff; --ink:#15211b; --muted:#586a60;
+    --primary:#2b674c; --soft:#e5f1e9; --line:#dde7df;
+    --gold:#9a7b28; --gold-soft:#f7efd8; --warn:#a7582c; --warn-soft:#fbeee5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:34px 22px 26px;background:linear-gradient(180deg,#eef5ef,#f6f8f6);
+         border-bottom:1px solid var(--line)}
+  h1{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);font-size:14px;max-width:78ch}
+  main{max-width:1120px;margin:0 auto;padding:24px 18px 60px}
+  .note{background:var(--gold-soft);border:1px solid #e8d9a8;border-radius:14px;
+        padding:14px 16px;margin:0 0 22px;font-size:13.5px}
+  .note b{color:var(--gold)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  section h2{margin:0 0 2px;font-size:15px}
+  section .why{margin:0 0 12px;color:var(--muted);font-size:12px}
+  ul{margin:0;padding-left:17px}
+  li{margin:0 0 10px;font-size:13.5px}
+  li b{font-weight:650}
+  li span{display:block;color:var(--muted);font-size:12.5px}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;
+       padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
+  .g{background:var(--gold-soft);color:var(--gold)}
+  .p{background:var(--soft);color:var(--primary)}
+  .w{background:var(--warn-soft);color:var(--warn)}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .bundle{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+          padding:16px 18px;margin-top:16px}
+  .bundle h2{margin:0 0 10px;font-size:15px}
+  .row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:13.5px}
+  .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;
+       font-size:11px;font-weight:700;display:grid;place-items:center}
+  footer{max-width:1120px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fitur spesial untuk pengguna premium</h1>
+  <p>Disusun dari aset yang sudah dimiliki Nutridiet: catatan makanan harian, air 3 sesi, aktivitas, Health Connect, katalog 3.861 makanan bergizi, katalog BPOM, capaian, dan web admin Laravel. Yang sekarang sudah dijanjikan: NutriCoach, analisis 90 hari, ekspor CSV, target makro presisi.</p>
+</header>
+
+<main>
+
+<div class="note">
+  <b>Aturan mainnya dulu.</b> Orang membayar untuk <i>hasil</i> (berat turun, urusan selesai lebih cepat), bukan untuk jumlah fitur. Maka premium sebaiknya berisi hal yang <b>menghemat waktu</b> atau <b>memberi keputusan</b>. Tiga hal yang sebaiknya tidak pernah dikunci: pencatatan harian, air, riwayat/capaian milik pengguna, dan peringatan kesehatan. Kunci itu membuat aplikasi terasa disandera, dan pengguna berhenti justru sebelum sempat berlangganan.
+</div>
+
+<div class="grid">
+
+<section>
+  <h2>1. Yang menghemat waktu (paling mudah dijual)</h2>
+  <p class="why">Nilai terasa di menit pertama — tidak perlu menunggu berminggu-minggu.</p>
+  <ul>
+    <li><b>Rencana makan 7 hari <span class="tag g">PREMIUM</span></b><span>Menu dari katalog yang pas dengan sisa makro tiap hari, bisa diganti per slot.</span></li>
+    <li><b>Daftar belanja otomatis dari rencana makan</b><span>Hasil samping yang sering jadi alasan orang bayar: masak jadi terencana.</span></li>
+    <li><b>Buku resep pribadi</b><span>Resep dengan gizi terhitung, catat satu ketuk untuk seluruh porsi.</span></li>
+    <li><b>Duplikat menu mingguan</b><span>Menu yang berulang cukup disalin, bukan diinput ulang.</span></li>
+    <li><b>Laporan mingguan PDF</b><span>Rapi untuk dibawa ke dokter/ahli gizi; versi gratis hanya ringkasan di layar.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>2. Yang memberi keputusan</h2>
+  <p class="why">Pengguna datang dengan pertanyaan "sekarang harus apa?", bukan "berapa kalori saya?".</p>
+  <ul>
+    <li><b>Adaptive TDEE <span class="tag g">PREMIUM</span></b><span>Belajar dari berat + asupan 2–3 minggu, lalu menyesuaikan target. Ini pembeda paling kuat dari kompetitor yang targetnya statis.</span></li>
+    <li><b>Proyeksi tanggal tercapai</b><span>"Dengan pola 2 minggu terakhir, targetmu tercapai 14 Feb." Bisa diuji ulang tiap minggu.</span></li>
+    <li><b>Makro bergilir per hari latihan</b><span>Karbo naik di hari olahraga, protein tetap; bukan satu angka untuk semua hari.</span></li>
+    <li><b>"Makan apa sekarang?"</b><span>Sisa kalori + protein → 3 saran porsi nyata dari katalog, langsung bisa dicatat.</span></li>
+    <li><b>Penjelasan setiap angka</b><span>Ketuk target → lihat rumus BMR, faktor aktivitas, defisit. Kepercayaan adalah fitur.</span></li>
+    <li><b>Peringatan defisit agresif</b><span>Menahan pengguna dari pola yang berbahaya; hanya bisa dihitung kalau riwayatnya lengkap.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Analitik mendalam</h2>
+  <p class="why">Sudah ada 90 hari di daftar; perlu diperluas jadi keputusan, bukan grafik.</p>
+  <ul>
+    <li><b>Berat vs kalori dalam satu grafik</b><span>Dua sumbu, satu waktu: sebab dan akibat terlihat langsung.</span></li>
+    <li><b>Rata-rata bergerak 7 hari</b><span>Menghilangkan noise harian yang membuat orang panik dan berhenti.</span></li>
+    <li><b>Pola hari terlemah</b><span>"Sabtu selalu lewat target 600 kcal" — temuan yang bisa ditindak.</span></li>
+    <li><b>Kecukupan protein di hari latihan</b><span>Kelompok pengguna yang paling rela membayar untuk angka ini.</span></li>
+    <li><b>Perbandingan bulan &amp; tahun</b><span>Bulan ini vs bulan lalu dalam satu kartu.</span></li>
+    <li><b>Korelasi tidur ↔ nafsu makan</b><span>Data tidur Health Connect sudah tersedia, tinggal diolah.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. NutriCoach yang punya ingatan</h2>
+  <p class="why">Yang membuat coach terasa premium: dia ingat, bukan menjawab ulang dari nol.</p>
+  <ul>
+    <li><b>Ulasan mingguan otomatis</b><span>Satu pesan tiap Minggu: yang berhasil, yang meleset, satu saran konkret.</span></li>
+    <li><b>Tanya jawab berbasis angkanya</b><span>Sudah dijanjikan; tambahkan rujukan "berdasarkan 6 catatan terakhirmu".</span></li>
+    <li><b>Catatan coach per klien</b><span>Kalau nanti ada coach manusia, riwayat percakapan tersimpan di satu tempat.</span></li>
+    <li><b>Prioritas jawaban</b><span>Antrean lebih cepat — jujur dan mudah diukur, tanpa mengorbankan versi gratis.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>5. Data milik pengguna, diamankan</h2>
+  <p class="why">Terasa seperti asuransi; murah dibangun, tinggi nilainya saat ganti HP.</p>
+  <ul>
+    <li><b>Cadangan otomatis harian</b><span>Pulihkan setelah ganti perangkat atau hapus aplikasi.</span></li>
+    <li><b>Sinkron banyak perangkat</b><span>HP + tablet dengan akun yang sama.</span></li>
+    <li><b>Impor dari aplikasi lain (CSV)</b><span>MyFitnessPal, Google Fit — pindah tanpa kehilangan riwayat.</span></li>
+    <li><b>Ekspor lengkap + tautan kedaluwarsa</b><span>CSV sudah ada; tambahkan tautan aman untuk ahli gizi.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>6. Sosial &amp; akuntabilitas</h2>
+  <p class="why">Yang benar-benar menahan orang berlangganan: orang lain yang menunggu laporannya.</p>
+  <ul>
+    <li><b>Partner akuntabilitas</b><span>Satu teman melihat ringkasan target (bukan detail makanan).</span></li>
+    <li><b>Tantangan komunitas berhadiah</b><span>Papan peringkat langkah/protein mingguan di layar Komunitas.</span></li>
+    <li><b>Grup keluarga (sampai 4 akun)</b><span>Satu langganan, masak sekali, catat untuk beberapa orang.</span></li>
+    <li><b>Resep komunitas dengan gizi</b><span>Resep pengguna lain yang sudah dihitung gizinya.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. Kenyamanan (bukan alasan utama beli, tapi penahan)</h2>
+  <p class="why">Jangan dijual sebagai fitur utama; cukup sebagai bonus.</p>
+  <ul>
+    <li><b>Widget layar utama</b><span>Sisa kalori + tombol catat tanpa membuka aplikasi.</span></li>
+    <li><b>Tema &amp; ikon alternatif</b><span>Murah dibuat, sering dipakai sebagai alasan "terasa milik saya".</span></li>
+    <li><b>Dukungan prioritas</b><span>Balasan &lt; 4 jam kerja; konsumen layanan berbayar memang menuntut ini.</span></li>
+    <li><b>Pemindaian barcode &amp; foto piring</b><span>Kuota gratis 3×/hari, tanpa batas untuk premium.</span></li>
+  </ul>
+</section>
+
+</div>
+
+<div class="bundle">
+  <h2>Paket peluncuran yang disarankan (3 hal, bukan 15)</h2>
+  <div class="row"><div class="num">1</div><div><b>Adaptive TDEE + proyeksi tanggal.</b> Data sudah ada di perangkat; pembeda paling jelas dibanding kompetitor yang targetnya statis. Dampak terasa dalam 2 minggu.</div></div>
+  <div class="row"><div class="num">2</div><div><b>Rencana makan 7 hari + daftar belanja.</b> Katalog 3.861 makanan bergizi baru saja dilengkapi, jadi bahan bakunya sudah siap. Ini yang membuat orang merasa "urusan makan beres".</div></div>
+  <div class="row"><div class="num">3</div><div><b>Laporan mingguan (PDF/gambar) + ulasan coach.</b> Murah dibangun dan menciptakan alasan membuka aplikasi setiap minggu — sekaligus pengingat langganan yang halus.</div></div>
+  <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Empat hal yang sudah ada di daftar (NutriCoach, 90 hari, CSV, makro presisi) tetap dipertahankan sebagai pelengkap. Yang gratis tetap: pencatatan, air, capaian, komunitas, katalog, dan peringatan kesehatan.</p>
+</div>
+
+<section style="margin-top:16px">
+  <h2>Urutan pengerjaan menurut biaya</h2>
+  <table>
+    <tr><th>Fitur</th><th>Butuh</th><th>Kenapa layak didahulukan</th></tr>
+    <tr><td>Adaptive TDEE, proyeksi tanggal</td><td>Hanya data lokal + rumus</td><td>Tanpa backend, dampak besar, langsung bisa dijual</td></tr>
+    <tr><td>Laporan mingguan</td><td>Render PDF/gambar di HP</td><td>Bisa dipakai sebagai kartu bagikan (promosi gratis)</td></tr>
+    <tr><td>"Makan apa sekarang?"</td><td>Katalog + sisa makro</td><td>Satu tombol yang menjawab pertanyaan paling sering</td></tr>
+    <tr><td>Rencana makan + daftar belanja</td><td>Logika pemilihan + preferensi</td><td>Nilai terbesar, butuh waktu paling lama</td></tr>
+    <tr><td>Cadangan otomatis &amp; multi-perangkat</td><td>Endpoint baru di Laravel</td><td>Menurunkan risiko kehilangan data (alasan komplain)</td></tr>
+    <tr><td>Partner akuntabilitas</td><td>Relasi akun + izin berbagi</td><td>Penahan langganan terkuat, tapi butuh pengguna aktif dulu</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>
+  Catatan: harga yang sudah berjalan (Rp29.000/bulan, Rp249.000/tahun) sebaiknya tidak naik saat fitur ditambah. Tambahkan tingkatan kedua (mis. Premium+ dengan coach manusia) daripada menaikkan harga paket lama.
+</footer>
+</body>
+</html>

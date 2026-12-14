@@ -1,0 +1,272 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. Colour tokens resolve automatically for
+         light and dark mode through values-night/colors.xml. -->
+    <style name="Base.Theme.NutridietApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/inverse_primary</item>
+
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+
+        <item name="colorTertiary">@color/tertiary</item>
+        <item name="colorOnTertiary">@color/on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_tertiary_container</item>
+
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/inverse_on_surface</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_container_highest</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_background</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Nutridiet.MaterialAlertDialog</item>
+
+        <!-- Semua EditText memakai gaya sendiri; tanpa ini kolom isian kembali ke
+             garis bawah bawaan Android. -->
+        <item name="android:editTextStyle">@style/Widget.Nutridiet.EditText</item>
+
+        <!-- Notifikasi mengambang (Snackbar & Toast) memakai warna dan sudut aplikasi. -->
+        <item name="snackbarStyle">@style/Widget.Nutridiet.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.Nutridiet.Snackbar.Text</item>
+    </style>
+
+    <!-- ===================== Kolom isian ===================== -->
+    <style name="Widget.Nutridiet.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textColorHint">@color/on_surface_variant</item>
+    </style>
+
+    <!-- Kolom isian untuk tulisan panjang (catatan, pesan) -->
+    <style name="Widget.Nutridiet.EditText.Multiline">
+        <item name="android:minHeight">110dp</item>
+        <item name="android:gravity">top|start</item>
+        <item name="android:maxLines">6</item>
+        <item name="android:inputType">textMultiLine|textCapSentences</item>
+    </style>
+
+    <!-- ===================== Notifikasi mengambang ===================== -->
+    <style name="Widget.Nutridiet.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="android:background">@drawable/bg_toast</item>
+        <item name="backgroundTint">@color/inverse_surface</item>
+        <item name="android:layout_margin">16dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Nutridiet.Snackbar</item>
+    </style>
+
+    <style name="ShapeAppearance.Nutridiet.Snackbar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="Widget.Nutridiet.Snackbar.Text" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/inverse_on_surface</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Theme.NutridietApp" parent="Base.Theme.NutridietApp" />
+
+    <style name="ThemeOverlay.Nutridiet.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/nav_active</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+    </style>
+
+    <style name="Widget.Nutridiet.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.Nutridiet.BottomNav.ActiveIndicator</item>
+        <item name="itemIconTint">@color/bottom_nav_item_color</item>
+        <item name="itemTextColor">@color/bottom_nav_item_color</item>
+        <item name="itemRippleColor">@color/nav_ripple</item>
+        <item name="backgroundTint">@color/nav_surface</item>
+        <item name="elevation">8dp</item>
+        <!-- Enam tab: label diperkecil supaya "Community" tidak terpotong. -->
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Nutridiet.NavLabel</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Nutridiet.NavLabel</item>
+    </style>
+
+    <style name="TextAppearance.Nutridiet.NavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.Nutridiet.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Nutridiet.Pill</item>
+    </style>
+
+    <style name="ShapeAppearance.Nutridiet.Pill" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ============================================================ -->
+    <!-- Shape + button system                                        -->
+    <!-- Material 3 ignores android:background on MaterialButton, so   -->
+    <!-- every button gets its look from backgroundTint + shape here.  -->
+    <!-- ============================================================ -->
+
+    <style name="ShapeAppearance.Nutridiet.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Nutridiet.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.Nutridiet.Button.Base" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Nutridiet.Button</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Filled, brand green. Exactly one per screen. -->
+    <style name="Widget.Nutridiet.Button.Primary" parent="Widget.Nutridiet.Button.Base">
+        <item name="backgroundTint">@color/button_primary_bg</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+        <item name="iconTint">@color/button_primary_text</item>
+        <item name="android:drawableTint">@color/button_primary_text</item>
+    </style>
+
+    <!-- Quiet outlined button for the second option on a screen. -->
+    <style name="Widget.Nutridiet.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="backgroundTint">@color/card_bg</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="iconTint">@color/on_surface</item>
+        <item name="android:drawableTint">@color/on_surface</item>
+        <item name="strokeColor">@color/card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Nutridiet.Button</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Soft tonal surface, for secondary actions inside cards. -->
+    <style name="Widget.Nutridiet.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/button_tonal_bg</item>
+        <item name="android:textColor">@color/button_tonal_text</item>
+        <item name="iconTint">@color/button_tonal_text</item>
+        <item name="android:drawableTint">@color/button_tonal_text</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Nutridiet.Button</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Neutral grey key / segmented control (OTP keypad, option tiles). -->
+    <style name="Widget.Nutridiet.Button.Neutral" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/surface_container_high</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="iconTint">@color/on_surface</item>
+        <item name="android:drawableTint">@color/on_surface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Nutridiet.Button</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Base card surface: one radius, one hairline, no heavy shadow. -->
+    <!-- Baris daftar: dipakai halaman Privasi & Keamanan -->
+    <style name="Widget.Nutridiet.Row.Clickable" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="Widget.Nutridiet.Row.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">48dp</item>
+        <item name="android:background">@color/outline_variant</item>
+    </style>
+
+    <style name="Widget.Nutridiet.Card" parent="">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    <!-- Destructive action: quiet surface, error coloured label. -->
+    <style name="Widget.Nutridiet.Button.Destructive" parent="Widget.Nutridiet.Button.Secondary">
+        <item name="android:textColor">@color/error</item>
+        <item name="iconTint">@color/error</item>
+        <item name="android:drawableTint">@color/error</item>
+        <item name="strokeColor">@color/error_container</item>
+    </style>
+    <!-- Foto profil selalu bulat: satu gaya dipakai Profil dan kartu Edit Profil. -->
+    <style name="ShapeAppearanceOverlay.Nutridiet.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <!-- Layar pembuka: latar hijau merek supaya tidak ada "kilatan putih" sebelum
+         layar pembuka aplikasi tampil. -->
+    <style name="Theme.NutridietApp.Splash" parent="Theme.NutridietApp">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="windowSplashScreenBackground">@color/primary_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo_white</item>
+        <item name="postSplashScreenTheme">@style/Theme.NutridietApp</item>
+    </style>
+</resources>
+

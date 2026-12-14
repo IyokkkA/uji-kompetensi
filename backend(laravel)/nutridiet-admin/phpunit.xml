@@ -24,6 +24,17 @@
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
+        <!-- Tes tidak boleh ikut .env pengembang: pembayaran diuji dengan driver xendit,
+             mode dummy dinyalakan sendiri oleh DummyPaymentTest. -->
+        <env name="PAYMENT_DRIVER" value="xendit"/>
+        <env name="PAYMENT_DUMMY_PIN" value="123456"/>
+        <env name="CAPTCHA_MODE" value="puzzle"/>
+        <env name="TURNSTILE_SITE_KEY" value=""/>
+        <env name="TURNSTILE_SECRET_KEY" value=""/>
+        <env name="RECAPTCHA_SITE_KEY" value=""/>
+        <env name="RECAPTCHA_SECRET_KEY" value=""/>
+        <env name="XENDIT_SECRET_KEY" value=""/>
+        <env name="XENDIT_CALLBACK_TOKEN" value=""/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Aturan ekstraksi data Android 12+ (backup ke cloud dan transfer antarperangkat).
+
+   Semua data pengguna dikecualikan: token login dan catatan kesehatan tidak boleh
+   berpindah perangkat lewat cadangan otomatis. Sinkronisasi antarperangkat, kalau
+   dibutuhkan, harus lewat server (API) dengan autentikasi, bukan lewat backup.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="." />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft mint wash used behind the daily numbers: gives the hero card depth
+     without a heavy shadow, following Material 3 surface-container tones. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/surface"
+        android:centerColor="@color/surface"
+        android:endColor="@color/primary_light"
+        android:type="linear" />
+    <corners android:radius="24dp" />
+    <stroke android:width="1dp" android:color="@color/card_stroke" />
+</shape>

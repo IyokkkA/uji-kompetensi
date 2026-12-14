@@ -1,0 +1,6 @@
+type= raw events
+count= 2
+speed= 1.0
+start data >>
+DispatchPointer(0,0,0,584,1302,0,0,0,0,0,0,0)
+DispatchPointer(0,0,1,584,1302,0,0,0,0,0,0,0)

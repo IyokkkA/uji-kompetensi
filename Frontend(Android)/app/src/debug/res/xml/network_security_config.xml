@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Override khusus build `debug` (resource ini tidak ikut ke build release).
+
+  Saat demo di jaringan lokal, alamat server biasanya IP privat laptop,
+  mis. http://192.168.1.7:8000/api/ - dan itu HTTP biasa. Build debug boleh
+  memakainya supaya tidak perlu ubah manifest setiap pindah jaringan.
+  Build release tetap memakai app/src/main/res/xml/network_security_config.xml
+  (hanya loopback/emulator yang boleh cleartext).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

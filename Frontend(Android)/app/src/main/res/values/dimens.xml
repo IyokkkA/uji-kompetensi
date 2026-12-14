@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Satu ukuran untuk identitas merek di semua layar. Sebelumnya Beranda memakai logo
+  28dp dengan judul 20sp, sedangkan Aktivitas/Profil/Nutrisi memakai 24dp dan 18sp,
+  sehingga logo terlihat "berubah" saat berpindah tab.
+-->
+<resources>
+    <dimen name="brand_logo_size">28dp</dimen>
+    <dimen name="brand_title_size">20sp</dimen>
+    <dimen name="brand_gap">10dp</dimen>
+</resources>

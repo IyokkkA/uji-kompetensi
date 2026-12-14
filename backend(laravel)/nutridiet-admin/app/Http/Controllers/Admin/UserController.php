@@ -57,6 +57,10 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        if ($blocked = $this->forbiddenTarget($user)) {
+            return back()->with('error', $blocked);
+        }
+
         $user->delete();
 
         return redirect('/admin/users')->with('success', 'User dihapus.');
@@ -64,9 +68,35 @@ class UserController extends Controller
 
     public function ban(User $user)
     {
-        $user->status = 'inactive';
+        if ($blocked = $this->forbiddenTarget($user)) {
+            return back()->with('error', $blocked);
+        }
+
+        // Nonaktifkan atau aktifkan kembali (tombol yang sama dipakai untuk keduanya).
+        $user->status = $user->status === 'active' ? 'inactive' : 'active';
         $user->save();
 
-        return back()->with('success', "Akun {$user->name} telah dinonaktifkan.");
+        return back()->with('success', $user->status === 'active'
+            ? "Akun {$user->name} diaktifkan kembali."
+            : "Akun {$user->name} telah dinonaktifkan.");
+    }
+
+    /**
+     * Akun yang tidak boleh diubah dari halaman ini.
+     *
+     * Tanpa pemeriksaan ini, admin bisa menghapus atau menonaktifkan akun admin lain
+     * (termasuk akunnya sendiri) lewat URL langsung, sehingga panel bisa terkunci
+     * tanpa cara masuk lagi.
+     */
+    private function forbiddenTarget(User $user): ?string
+    {
+        if ($user->is_admin) {
+            return 'Akun admin tidak bisa dinonaktifkan atau dihapus dari halaman ini.';
+        }
+        if ($user->id === auth()->id()) {
+            return 'Kamu tidak bisa mengubah akunmu sendiri.';
+        }
+
+        return null;
     }
 }

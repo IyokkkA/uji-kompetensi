@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Hari-H Sidang · Nutridiet</title>
+<style>
+  :root{
+    --bg:#0b1512; --panel:#11201c; --line:#20372f; --text:#e8f2ee; --muted:#93aaa2;
+    --green:#4ade80; --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:36px 22px 70px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+  .eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h1{font-size:28px;margin:8px 0 6px;line-height:1.25}
+  h2{font-size:19px;margin:32px 0 10px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+        border-radius:8px;background:rgba(74,222,128,.15);color:var(--green);font-size:13px;font-weight:800}
+  p{color:var(--muted);margin:8px 0}
+  code{background:#0e1c18;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;color:#cfe9df}
+  pre{background:#0e1c18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.55}
+  pre b{color:var(--green)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .step h3{margin:0 0 6px;font-size:15px;color:var(--text)}
+  .step p{margin:4px 0}
+  .ok{color:var(--green);font-weight:700}
+  .warn{color:var(--amber);font-weight:700}
+  .bad{color:var(--red);font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;
+        background:rgba(74,222,128,.14);color:var(--green);border:1px solid rgba(74,222,128,.35)}
+  .note{border-left:3px solid var(--blue);background:rgba(96,165,250,.08);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Runbook · Seminar Hasil</div>
+  <h1>Panduan Hari-H Sidang Nutridiet</h1>
+  <p>Satu halaman. Kalau bingung: mulai dari langkah 1, jangan melompat. Semua perintah
+  dijalankan di terminal dari folder <code>D:/uji kompetensi/Frontend(Android)</code>.</p>
+</header>
+
+<h2><span class="n">1</span>30 menit sebelum berangkat</h2>
+<div class="step">
+  <h3>Nyalakan MySQL &amp; periksa semuanya</h3>
+  <p>Buka XAMPP → <b>Start MySQL</b> (Apache tidak dipakai). Lalu:</p>
+  <pre>bash scripts/dev-usb.sh --check</pre>
+  <p>Harus muncul <span class="ok">7 OK, 0 GAGAL</span>. Kalau belum, perbaiki dulu dengan tabel di bagian 5.</p>
+</div>
+
+<h2><span class="n">2</span>5 menit sebelum dipanggil</h2>
+<div class="step">
+  <h3>Jalankan satu perintah ini saja</h3>
+  <pre>bash scripts/dev-usb.sh</pre>
+  <p>Script menyalakan backend kalau mati, memasang tunnel HP→PC, menguji dari HP, lalu
+  membuka aplikasi. Selesai kalau muncul <span class="ok">7 OK</span> dan
+  <span class="ok">Siap demo</span>.</p>
+  <p><b>Kalau baru selesai build ulang APK:</b> <code>bash scripts/dev-usb.sh --install</code></p>
+</div>
+
+<h2><span class="n">3</span>Urutan demo (7 menit)</h2>
+<table>
+  <thead><tr><th style="width:70px">Menit</th><th style="width:210px">Tunjukkan</th><th>Kalimat pembuka</th></tr></thead>
+  <tbody>
+    <tr><td>0:00</td><td>Beranda (HP)</td><td>"Ringkasan kalori hari ini, datanya dari server — bukan angka contoh."</td></tr>
+    <tr><td>1:00</td><td>Makanan → cari "nasi"</td><td>"Katalog 3.861 item bersumber BPOM/TKPI, pencarian jalan lokal setelah sekali unduh."</td></tr>
+    <tr><td>2:00</td><td>Profil → Alamat Server</td><td>"Alamat server bisa diubah dari aplikasi; host selain localhost wajib https."</td></tr>
+    <tr><td>3:00</td><td>Profil → Keluar dari semua perangkat (tunjuk saja)</td><td>"Sesi di HP lain bisa dicabut dari sini."</td></tr>
+    <tr><td>4:00</td><td>Admin: <code>127.0.0.1:8000/admin</code></td><td>"Admin memverifikasi pembayaran; aplikasi tidak bisa mengaktifkan premium sendiri."</td></tr>
+    <tr><td>5:00</td><td>Admin → Data Nutrisi → filter nama</td><td>"Admin bisa menelusuri catatan user per tanggal."</td></tr>
+    <tr><td>6:00</td><td>Admin → dashboard "Perlu tindakan"</td><td>"Yang menunggu tindakan admin terlihat di satu tempat."</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4</span>Angka pendukung (kalau ditanya)</h2>
+<div class="grid">
+  <div class="step">
+    <h3>Kualitas</h3>
+    <p>• 66 unit test Android — lulus<br>
+       • 44 feature test backend — lulus<br>
+       • APK rilis 35 MB, bertanda tangan, R8 aktif</p>
+  </div>
+  <div class="step">
+    <h3>Keamanan &amp; efisiensi</h3>
+    <p>• token kedaluwarsa 30 hari, logout semua perangkat<br>
+       • data HP tersandi AES-GCM (Android Keystore)<br>
+       • halaman admin 50 KB → <b>5 KB</b> (gzip)<br>
+       • katalog API 1,19 MB → <b>93 KB</b> (gzip)</p>
+  </div>
+</div>
+
+<h2><span class="n">5</span>Kalau bermasalah</h2>
+<table>
+  <thead><tr><th style="width:42%">Gejala</th><th>Perbaikan cepat</th></tr></thead>
+  <tbody>
+    <tr><td>HP tidak terdeteksi</td><td>Cabut-colok kabel; di notifikasi USB pilih <b>Transfer file</b>; jalankan script lagi</td></tr>
+    <tr><td>Aplikasi kosong / "tidak bisa menghubungi server"</td><td>Tunnel hilang → <code>bash scripts/dev-usb.sh</code></td></tr>
+    <tr><td>Login gagal terus</td><td>Backend mati → script menyalakannya; uji <code>curl http://127.0.0.1:8000/api/ping</code></td></tr>
+    <tr><td>Panel admin tidak terbuka</td><td>MySQL mati → XAMPP → Start MySQL</td></tr>
+    <tr><td>Admin tampil tanpa warna</td><td>Pastikan file <code>public/vendor/tailwind.js</code> ada (sudah disertakan)</td></tr>
+    <tr><td>APK ditolak saat dipasang (MIUI)</td><td>Pengaturan pengembang → <b>Pasang lewat USB</b> nyalakan; atau kirim APK manual ke HP</td></tr>
+    <tr><td>HP minta izin USB berulang</td><td>Pilih <b>Selalu izinkan dari komputer ini</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span>Rencana cadangan: demo tanpa HP</h2>
+<pre># 1. API hidup
+curl http://127.0.0.1:8000/api/ping
+
+# 2. Endpoint terlindungi menjawab 401, bukan 500
+curl -i http://127.0.0.1:8000/api/nutrition
+
+# 3. Semua test (menunjukkan hasil nyata di layar)
+cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+php vendor/bin/phpunit --testdox
+
+cd "D:/uji kompetensi/Frontend(Android)"
+./gradlew :app:testDebugUnitTest</pre>
+<div class="note">
+  Ini bukan "plan B yang lemah". Menunjukkan 44 test backend + 66 test Android lulus, lalu
+  menjelaskan endpoint 401/403 yang terkunci, justru sering lebih meyakinkan daripada demo
+  layar yang bisa macet.
+</div>
+
+<h2><span class="n">7</span>Peta dokumen (kalau penguji minta bukti)</h2>
+<table>
+  <thead><tr><th style="width:46%">Pertanyaan</th><th>Dokumen</th></tr></thead>
+  <tbody>
+    <tr><td>Keamanan API &amp; sesi</td><td><code>backend(laravel)/nutridiet-admin/docs/keamanan.md</code></td></tr>
+    <tr><td>Keamanan data di HP</td><td><code>Frontend(Android)/docs/keamanan.md</code></td></tr>
+    <tr><td>Panel admin &amp; menu</td><td><code>backend(laravel)/nutridiet-admin/docs/admin-panel.md</code></td></tr>
+    <tr><td>Efisiensi + angka ukur</td><td><code>backend(laravel)/nutridiet-admin/docs/efisiensi.md</code></td></tr>
+    <tr><td>Terjemahan 12 bahasa</td><td><code>Frontend(Android)/docs/i18n.md</code></td></tr>
+    <tr><td>Build rilis &amp; tanda tangan</td><td><code>Frontend(Android)/docs/release-build.md</code></td></tr>
+    <tr><td>Laporan revisi untuk slide</td><td><code>Frontend(Android)/artifacts/revisi/laporan-revisi.html</code></td></tr>
+  </tbody>
+</table>
+
+<footer>
+  Versi ringkas dari <code>Frontend(Android)/docs/runbook-sidang.md</code>. Semua angka di
+  halaman ini berasal dari build dan test yang benar-benar dijalankan pada proyek ini.
+</footer>
+
+</div>
+</body>
+</html>

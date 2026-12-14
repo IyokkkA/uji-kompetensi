@@ -68,6 +68,8 @@
           class="w-full border rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-green-500">{{ old('description') }}</textarea>
       </div>
 
+      @include('admin.foods._packaged')
+
       <div class="md:col-span-2 flex items-center gap-2">
         <input name="is_active" type="checkbox" value="1" {{ old('is_active', true) ? 'checked' : '' }}
           class="rounded text-green-600 focus:ring-green-500">

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ punya splash bawaan sistem; warnanya disamakan dengan layar
+         pembuka aplikasi agar transisinya terasa satu tarikan napas. -->
+    <style name="Theme.NutridietApp.Splash" parent="Theme.NutridietApp">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="windowSplashScreenBackground">@color/primary_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo_white</item>
+        <item name="postSplashScreenTheme">@style/Theme.NutridietApp</item>
+    </style>
+</resources>

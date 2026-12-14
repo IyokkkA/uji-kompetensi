@@ -1,0 +1,261 @@
+s_110_kkal	110 kkal
+s_115g	/ 115g
+s_130_kkal	130 kkal
+s_165_220g	165 / 220g
+s_190_kkal	190 kkal
+s_210g	/ 210g
+s_225_kkal	225 kkal
+s_250_kkal	250 kkal
+s_250_ml	+ 250 ml
+s_250ml	250ml
+s_285_kkal	285 kkal
+s_2_000_kcal	2.000 kcal
+s_2_000_kkal	/ 2.000 kkal
+s_2_500_ml	/ 2.500 ml
+s_2_500_ml_2	/ 2.500 ML
+s_3x	3x
+s_40_kkal	40 kkal
+s_42_65g	42 / 65g
+s_450_700_kcal	450 / 700 kcal
+s_4x	4x
+s_500_ml	+ 500 ml
+s_5x	5x
+s_60_kkal	60 kkal
+s_60_menit	/ 60 menit
+s_70_kkal	70 kkal
+s_88_130g	88 / 130g
+s_90_kkal	90 kkal
+s_cm	cm
+s_id	ID
+s_kcal	kcal
+common_back	Kembali
+s_kg	kg
+s_kkal	KKAL
+s_menit	Menit
+s_v1_0_0	v1.0.0
+home_motivation_title	MOTIVASI HARI INI
+home_motiv_none	Belum ada catatan hari ini. Mulai dari satu makanan supaya target harian lebih mudah dicapai.
+home_motiv_protein	Protein masih kurang %1$s g hari ini. Tambah telur, tempe, ikan, atau ayam di menu berikutnya.
+home_motiv_water	Air baru %1$d%% dari target. Satu sesi minum lagi sekarang membuat sisa hari lebih ringan.
+home_motiv_over	Kalori hari ini sudah lewat %1$s kcal dari target. Pilih porsi lebih kecil dan jalan kaki sebentar.
+home_motiv_left	Sisa %1$s kcal hari ini. Ruang itu cukup untuk satu porsi bergizi, bukan camilan kosong.
+home_motiv_streak	Konsisten %1$d hari berturut-turut. Satu catatan lagi hari ini menjaga rentetan itu tetap hidup.
+home_motiv_overweight	Beratmu turun sesuai rencana. Pertahankan porsi dan jalan kaki seperti hari ini.
+home_motiv_action_log	Catat makanan
+home_motiv_action_water	Isi air
+home_motiv_action_steps	Lihat langkah
+home_motiv_action_detail	Lihat rincian
+home_week_empty	Belum ada catatan makan pekan ini
+premium_title	Nutridiet Premium
+premium_benefits	YANG KAMU DAPAT
+premium_choose	PILIH PAKET
+premium_order	Ajukan paket ini
+premium_payment_note	Pembayaran memakai gateway sandbox: tidak ada uang sungguhan yang ditarik. Setelah pembayaran berhasil, paket langsung aktif otomatis.
+premium_active	Akun kamu Premium
+premium_free	Akun kamu masih Gratis
+premium_until	Aktif sampai %1$s. Terima kasih sudah mendukung Nutridiet.
+premium_forever	Aktif tanpa batas waktu.
+premium_free_sub	Fitur dasar tetap gratis selamanya. Premium membuka NutriCoach, analisis 90 hari, dan ekspor riwayat.
+premium_pending	Pesanan %1$s sudah masuk dan menunggu konfirmasi admin.
+premium_already	Paket sudah aktif
+premium_load_failed	Gagal memuat data paket.
+premium_offer	%1$s · %2$s
+premium_open	Lihat Premium
+coach_title	NutriCoach
+coach_sub	Jawaban memakai angka catatanmu
+coach_hint	Tanya soal kalori, protein, air…
+coach_send	Kirim
+coach_welcome	Halo! Aku menjawab pakai angka dari catatanmu sendiri, bukan menebak. Coba tanya "sisa kalori saya berapa" atau "makan apa ya".
+coach_failed	Jawaban gagal dimuat. Coba lagi.
+coach_source_ai	Dijawab model bahasa dari data akunmu
+coach_source_data	Dihitung langsung dari catatan akunmu
+coach_premium_only	NutriCoach termasuk fitur Premium
+coach_q_left	Sisa kalori saya berapa?
+coach_q_protein	Protein saya cukup?
+coach_q_water	Air saya sudah cukup?
+coach_q_menu	Makan apa ya?
+coach_q_weight	Berat saya bagaimana?
+ai_title	AI Camera
+ai_disclaimer	AI hanya menebak dari gambar; makanan campur, saus, atau porsi bisa salah tebak. Angka gizi yang dipakai berasal dari katalog Nutridiet, bukan dari foto. Periksa pilihan dan jumlahnya sebelum mencatat.
+ai_capture	Foto &amp; tebak makanan
+ai_analyzing	Menebak isi foto…
+ai_failed	Foto gagal dianalisis.
+ai_guesses	Tebakan AI: %1$s
+ai_no_match	Belum ada katalog yang cocok dengan tebakan AI. Coba foto lebih dekat atau catat manual dari tab Makanan.
+ai_row_detail	%1$d kcal · %2$s
+ai_button	AI Camera
+profile_premium_row	Nutridiet Premium
+profile_premium_sub	Paket, fitur khusus, dan status langganan
+profile_coach_row	NutriCoach
+profile_coach_sub	Tanya gizi memakai angka catatanmu
+ai_from_gallery	Pilih dari galeri
+ai_gallery_failed	Gambar tidak bisa dibaca.
+home_burn_hint	Health Connect belum mengirim kalori aktif hari ini
+home_burn_estimated	Perkiraan dari langkah; Health Connect tidak mengirim kalori
+nav_ai	AI
+premium_sandbox_note	Pembayaran memakai gateway sandbox: tidak ada uang sungguhan yang ditarik, dan paket langsung aktif setelah pembayaran berhasil.
+help_title	Bantuan
+help_row_title	Bantuan &amp; dukungan
+help_row_sub	FAQ dan kebijakan privasi
+help_subtitle	Jawaban cepat, dokumen resmi, dan cara menghubungi layanan pelanggan dalam satu tempat.
+help_section_contact	LAYANAN PELANGGAN
+help_contact_email	Email dukungan
+help_contact_email_value	Dijawab 1x24 jam pada hari kerja
+help_contact_wa	WhatsApp
+help_contact_wa_value	Senin-Jumat, 08.00-17.00 WIB
+help_support_email	dukungan@nutridiet.id
+help_mail_subject	Bantuan aplikasi Nutridiet
+help_no_app	Tidak ada aplikasi yang bisa membuka halaman ini di perangkatmu
+help_section_docs	DOKUMEN &amp; KEBIJAKAN
+help_privacy	Kebijakan privasi
+help_terms	Syarat &amp; ketentuan
+help_terms_body	Nutridiet membantu mencatat asupan dan aktivitas, bukan menggantikan saran dokter atau ahli gizi. Angka target kalori adalah perkiraan dari data yang kamu isi. Hentikan penggunaan dan hubungi tenaga kesehatan bila kamu punya kondisi medis khusus, sedang hamil, atau sedang menjalani terapi. Data yang kamu catat milikmu dan bisa dihapus kapan saja dari Profil.
+help_section_faq	PERTANYAAN YANG SERING DIAJUKAN
+help_open	Buka
+help_version	Nutridiet versi %1$s
+common_close	Tutup
+help_q1	Kenapa kalori terbakar masih 0?
+help_a1	Layar Beranda memakai angka kalori aktif dari Health Connect. Kalau belum ada aplikasi/jam yang menulis data itu, angka tetap 0 dan aplikasi menampilkan catatan kecil di bawahnya. Buka Profil, lalu Koneksi aplikasi, untuk menyambungkan Health Connect atau Strava.
+help_q2	Bagaimana cara mencatat makanan?
+help_a2	Tab Food memuat katalog lengkap. Ketuk satu makanan, pilih jumlah dan satuan, lalu simpan. Makanan yang sering kamu catat muncul sebagai chip di Beranda pada bagian Catat Lagi, jadi pencatatan berikutnya cukup satu ketukan.
+help_q3	Apakah catatan saya hilang saat internet mati?
+help_a3	Tidak. Semua catatan disimpan dulu di perangkat, lalu dikirim ke server. Kalau pengiriman gagal, catatan masuk antrean dan dikirim lagi saat aplikasi dibuka berikutnya atau lewat Profil, Sinkronkan.
+help_q4	Mengapa target kalori saya berubah sendiri?
+help_a4	Target dihitung dari berat, tinggi, umur, aktivitas, dan tujuan yang kamu isi. Saat kamu memperbarui data tubuh di Profil, target ikut dihitung ulang. Tidak ada perubahan target tanpa perubahan data.
+help_q5	Air dicatat per gelas atau per sesi?
+help_a5	Per sesi, tiga kali sehari (pagi, siang, malam). Satu sesi mewakili satu jatah minum yang besarnya dibagi rata dari target harianmu. Ini supaya target air tidak berubah menjadi daftar gelas yang harus dihitung satu per satu.
+help_q6	Bagaimana cara mengganti bahasa?
+help_a6	Buka Profil, lalu baris Bahasa. Pilih bahasa yang diinginkan dan seluruh teks aplikasi langsung berganti. Bagian yang belum diterjemahkan otomatis memakai bahasa Indonesia.
+help_q7	Saya lupa PIN kunci aplikasi
+help_a7	Kunci aplikasi memakai PIN atau biometrik perangkat. Kalau PIN lupa, gunakan sidik jari/wajah yang sudah terdaftar di perangkat, atau hapus data aplikasi dari pengaturan Android. Menghapus data aplikasi juga menghapus catatan yang belum tersinkron.
+help_q8	Bagaimana menghapus catatan yang salah?
+help_a8	Ketuk kartu Daily Calorie Target untuk membuka catatan hari ini, lalu ketuk baris yang ingin dihapus. Catatan yang sudah terkirim ke server juga dihapus di sana, jadi tidak muncul lagi setelah sinkronisasi.
+help_q9	Apakah data saya dibagikan ke orang lain?
+help_a9	Tidak. Catatan makanan, aktivitas, dan berat hanya milik akunmu. Ringkasan hanya terlihat orang lain kalau kamu sendiri membagikannya lewat tombol bagikan di Profil. Kebijakan lengkap ada di halaman Kebijakan privasi.
+help_q10	Bagaimana cara melaporkan pesan di Komunitas?
+help_a10	Di layar Komunitas, ketuk pesan orang lain lalu pilih Laporkan. Laporan diperiksa admin dan bisa berujung pada pembatasan akun pengirim. Pesan yang kamu blokir tidak muncul lagi di perangkatmu.
+community_premium_tag	PREMIUM
+premium_border_hint	Akun premium
+adaptive_title	Target adaptif
+adaptive_target	%1$s kcal / hari
+adaptive_basis	Dari %1$d hari catatan · pengeluaran sebenarnya %2$s kcal · %3$d penimbangan
+adaptive_delta	Selisih %1$s%2$s kcal dibanding target rumus.
+adaptive_same_as_formula	Sama dengan target rumus — pola makanmu sudah sesuai perhitungan.
+adaptive_projection	Perkiraan sampai %1$s bila pola 2 minggu terakhir berlanjut.
+adaptive_maintain	Mode jaga berat: target disesuaikan agar berat bertahan.
+adaptive_no_trend	Belum ada tren berat. Timbang badan sekali lagi 3-4 hari lagi untuk proyeksi tanggal.
+adaptive_wrong_direction	Arah berat dua minggu terakhir belum menuju tujuan, jadi tanggal belum bisa dipastikan.
+adaptive_need_data	Belum cukup data
+adaptive_need_data_hint	Butuh minimal 7 hari catatan makanan dan 2 penimbangan berat (sekarang %1$d hari, %2$d kali timbang).
+adaptive_use	Pakai target ini
+adaptive_in_use	Target ini sedang dipakai
+adaptive_applied	Target harian diganti menjadi %1$s kcal
+adaptive_reset	Kembali ke target otomatis
+adaptive_reset_done	Target kembali dihitung otomatis
+adaptive_locked_short	Khusus Premium
+adaptive_locked_hint	Pengeluaran kalori sesungguhnya dan saran targetnya terbuka untuk akun Premium.
+adaptive_locked	Target harian yang menyesuaikan diri: dihitung dari asupan dan perubahan berat badanmu sendiri, bukan dari rumus umum. Termasuk perkiraan tanggal berat tujuan tercapai.
+adaptive_unlock	Buka dengan Premium
+weekly_title	Laporan Mingguan
+weekly_row_sub	Ringkasan 7 hari terakhir
+weekly_share	Bagikan laporan
+weekly_share_image	Bagikan sebagai gambar
+weekly_share_text	Bagikan sebagai teks
+weekly_share_failed	Gagal membuat gambar laporan
+weekly_saved	Laporan tersimpan di galeri (Pictures/Nutridiet)
+weekly_stat_avg	kcal rata-rata
+weekly_stat_days	hari tercatat
+weekly_stat_ontarget	hari di target
+weekly_stat_streak	rentetan hari
+weekly_focus_title	FOKUS PEKAN DEPAN
+weekly_headline_empty	Belum ada catatan pekan ini, jadi belum ada yang bisa disimpulkan.
+weekly_headline_ontrack	Pekan ini sesuai rencana: rata-rata %1$s kcal dari target %2$s kcal.
+weekly_headline_over	Pekan ini rata-rata %1$s kcal, %2$s kcal di atas target. Porsi dan camilan adalah titik termudah untuk diperbaiki.
+weekly_headline_under	Pekan ini rata-rata %1$s kcal, %2$s kcal di bawah target. Asupan yang terlalu rendah membuat otot ikut berkurang.
+weekly_bullet_days	%1$d dari 7 hari tercatat, %2$d hari masuk rentang ±10%% target.
+weekly_bullet_protein	Protein rata-rata %1$s g dari kebutuhan %2$s g.
+weekly_bullet_water	Air rata-rata %1$s ml dari target %2$s ml (%3$d%%).
+weekly_bullet_weight	Berat bergerak %1$s%2$s kg dalam seminggu.
+weekly_bullet_weight_none	Belum ada dua penimbangan pekan ini, arah berat belum terbaca.
+weekly_bullet_activity	Kalori aktivitas tercatat %1$d kcal.
+weekly_focus_start	Mulai dari satu hari penuh tercatat — itu yang membuat angka lain bisa dibaca.
+weekly_focus_target	Kunci porsi di sekitar %1$s kcal selama 3 hari berturut-turut.
+weekly_focus_protein	Tambah %1$s g protein per hari: satu telur, satu potong tempe, atau segelas susu.
+weekly_focus_water	Naikkan air satu sesi lagi tiap hari sebelum jam 15.00.
+weekly_focus_weigh	Timbang badan di jam yang sama dua kali pekan depan supaya trennya terbaca.
+weekly_focus_keep	Pertahankan pola pekan ini dan tambahkan satu hari latihan.
+weekly_locked	Ringkasan 7 hari, catatan coach, dan laporan yang bisa dibagikan hanya tersedia untuk akun Premium.
+weekly_period_locked	AKUN GRATIS
+weekly_locked_preview	Hari ini %1$s kcal dari target %2$s kcal. Versi Premium menunjukkan pola 7 hari penuh beserta catatan coach dan laporan yang bisa dibagikan.
+s_gagal_koneksi_server	Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.
+s_server_tidak_aman	Gunakan https untuk server selain localhost. Data login tidak boleh dikirim tanpa enkripsi.
+premium_submit_order	Ajukan paket ini
+s_menyinkronkan	Menyinkronkan…
+s_sinkron_aktivitas_tracker	Sinkron aktivitas dari tracker
+s_target_kcal	Target %1$s
+s_belum_ada_catatan_hari_ini	Belum ada catatan hari ini. Tambahkan dari tab Makanan atau Aktivitas.
+s_ketuk_untuk_hapus	%1$s  ·  ketuk untuk hapus
+s_contoh_berat	Contoh: 68.4
+s_n_hari_terakhir	%1$d hari terakhir
+s_hint_email	nama@email.com
+s_langkah_dari	Langkah %1$d dari %2$d
+s_tentang_kamu	Tentang kamu
+s_tubuh_dan_target	Tubuh &amp; target
+s_aktivitas_dan_kebiasaan	Aktivitas &amp; kebiasaan
+s_hitung_program	Hitung Program Saya
+s_menyimpan	Menyimpan…
+s_menyimpan_elipsis	Menyimpan…
+s_profesi_kesibukan	Profesi / kesibukan harian
+s_pola_makan_sehari_hari	Pola makan kamu sehari-hari
+s_nama_tidak_boleh_kosong	Nama tidak boleh kosong.
+s_bagikan_ringkasan	Nutridiet hari ini: %1$d kcal dari target %2$d kcal. 
+s_bagikan_berat	Berat saya %1$s kg, menuju %2$s kg.
+s_otp_dikirim_ke	Kami mengirim 6 angka ke %1$s
+s_otp_kedaluwarsa	Kode kedaluwarsa, minta kode baru
+s_buat_kata_sandi_baru	Buat kata sandi baru
+s_min_8_karakter_untuk	Minimal 8 karakter untuk akun %1$s
+s_membuat_akun	Membuat akun…
+s_kode_kedaluwarsa_kirim_ulang	Kode kedaluwarsa, kirim ulang.
+s_kirim_ulang_x	Kirim ulang (%1$d)
+s_mengirim_kode	Mengirim kode…
+s_kode_6_dikirim_ke	Kode 6 angka dikirim ke %1$s. Cek kotak masuk email akunmu.
+s_belum_terima_kode	Belum menerima kode? Tunggu 30 detik lalu kirim ulang.
+s_verifikasi_simpan	Verifikasi &amp; simpan
+s_memeriksa_kode	Memeriksa kode…
+s_a11y_sumber_aktivitas	Sumber aktivitas
+s_a11y_belum_terhubung	Belum terhubung
+s_a11y_cari	Cari
+s_a11y_hapus_pencarian	Hapus pencarian
+s_a11y_tidak_ada_hasil	Tidak ada hasil
+s_a11y_kunci	Kunci
+s_a11y_sidik_jari	Sidik jari
+s_a11y_hapus_email	Hapus email
+s_a11y_tampilkan_kata_sandi	Tampilkan kata sandi
+s_a11y_memuat	Memuat
+s_a11y_waktu_hari	Waktu hari
+s_a11y_tambah_pencatatan	Tambah Pencatatan
+s_a11y_verifikasi_email	Verifikasi email
+s_a11y_keamanan	Keamanan
+s_a11y_telepon	Telepon
+s_a11y_akun_terverifikasi	Akun terverifikasi
+s_a11y_bagikan_pencapaian	Bagikan Pencapaian
+s_a11y_foto_profil_ketuk_untuk_mengganti	Foto profil, ketuk untuk mengganti
+s_a11y_kunci_aplikasi	Kunci aplikasi
+s_a11y_program_dan_jadwal	Program dan jadwal
+s_a11y_edit_data_tubuh	Edit data tubuh
+s_a11y_makan	Makan
+s_a11y_laporan	Laporan
+s_a11y_olahraga	Olahraga
+s_a11y_tema	Tema
+s_a11y_ubah_tema	Ubah tema
+s_a11y_bahasa	Bahasa
+s_a11y_ganti_bahasa	Ganti bahasa
+s_a11y_koneksi_aplikasi	Koneksi aplikasi
+s_a11y_ekspor	Ekspor
+s_a11y_keluar	Keluar
+s_a11y_centang_persetujuan	Centang persetujuan
+s_a11y_foto_profil	Foto profil
+s_a11y_ganti_foto	Ganti foto
+s_bahasa_sebagian_catatan	Persentase di samping nama bahasa adalah cakupan terjemahannya. Bahasa selain Indonesia dan Inggris belum penuh, jadi sebagian teks tetap tampil dalam Bahasa Indonesia.
+s_aktivitas_tracker_kosong	Belum ada aktivitas hari ini
+s_aktivitas_membakar_persen	Aktivitas hari ini membakar %1$d%% dari asupan kalori.

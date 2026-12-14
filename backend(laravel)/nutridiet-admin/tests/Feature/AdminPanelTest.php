@@ -15,6 +15,10 @@ class AdminPanelTest extends TestCase
     {
         $this->get('/admin/login')
             ->assertOk()
-            ->assertSee('NutriDiet Admin');
+            ->assertSee('Masuk')
+            ->assertSee('Kata sandi')
+            // Email tidak boleh terisi otomatis: admin bisa menekan Masuk dengan
+            // alamat orang lain tanpa sadar.
+            ->assertDontSee('value="admin@nutridiet.id"', false);
     }
 }

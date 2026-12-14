@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Revisi Nutridiet — Sebelum &amp; Sesudah Audit</title>
+<style>
+  :root{
+    --bg:#0b1512; --panel:#11201c; --panel2:#152a24; --line:#20372f;
+    --text:#e8f2ee; --muted:#93aaa2; --green:#4ade80; --green-dim:#1f6b46;
+    --amber:#fbbf24; --red:#f87171; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:40px 22px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:34px}
+  .eyebrow{color:var(--green);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h1{font-size:30px;line-height:1.25;margin:10px 0 8px}
+  h2{font-size:20px;margin:38px 0 6px}
+  h2 .num{color:var(--green);font-weight:800;margin-right:8px}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--green)}
+  p{margin:8px 0}
+  .sub{color:var(--muted);max-width:80ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .card .v{font-size:24px;font-weight:800;margin-top:4px}
+  .card .d{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  tbody tr:nth-child(even){background:rgba(255,255,255,.015)}
+  code{background:#0e1c18;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+  pre{background:#0e1c18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px}
+  .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;
+        padding:2px 8px;border-radius:999px;text-transform:uppercase}
+  .ok{background:rgba(74,222,128,.14);color:var(--green);border:1px solid rgba(74,222,128,.35)}
+  .p0{background:rgba(248,113,113,.14);color:var(--red);border:1px solid rgba(248,113,113,.35)}
+  .p1{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.35)}
+  .p2{background:rgba(96,165,250,.14);color:var(--blue);border:1px solid rgba(96,165,250,.35)}
+  .nb{background:rgba(96,165,250,.08);border-left:3px solid var(--blue);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  .warn{background:rgba(251,191,36,.08);border-left:3px solid var(--amber);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:5px 0}
+  .score{display:flex;align-items:center;gap:10px}
+  .bar{flex:1;height:7px;background:#1b3129;border-radius:99px;overflow:hidden;min-width:70px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .small{font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:780px){.grid2{grid-template-columns:1fr}}
+  footer{margin-top:46px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Seminar Hasil · Laporan Revisi</div>
+  <h1>Nutridiet — Perbaikan Temuan Audit<br><span class="sub" style="font-size:16px;font-weight:400">Frontend Android (Kotlin) + Backend Laravel</span></h1>
+  <p class="sub">Semua temuan P0 dan hampir seluruh P1 sudah diperbaiki dan diuji ulang. Halaman ini
+  memuat temuan, bukti, perbaikan, dan hasil verifikasi — siap ditempel ke slide seminar hasil.</p>
+  <div class="cards">
+    <div class="card"><div class="k">Temuan diperbaiki</div><div class="v">15 / 17</div><div class="d">2 item P2 ditunda (lihat §6)</div></div>
+    <div class="card"><div class="k">Unit test Android</div><div class="v">63</div><div class="d">0 gagal (sebelumnya 53)</div></div>
+    <div class="card"><div class="k">Feature test API</div><div class="v">8</div><div class="d">0 gagal (sebelumnya 2)</div></div>
+    <div class="card"><div class="k">APK rilis</div><div class="v">Signed</div><div class="d">R8 minify + shrink aktif</div></div>
+  </div>
+</header>
+
+<h2><span class="num">1</span>Ringkasan penilaian</h2>
+<p class="sub">Skor subjektif penguji, sebelum vs sesudah revisi. Bukan angka resmi — alat komunikasi
+prioritas, bukan nilai akhir.</p>
+<table>
+  <thead><tr><th>Aspek</th><th style="width:170px">Sebelum</th><th style="width:170px">Sesudah</th><th>Dasar perubahan</th></tr></thead>
+  <tbody>
+    <tr><td>Keamanan pengguna</td>
+        <td><div class="score"><div class="bar"><i style="width:38%;background:var(--red)"></i></div>38</div></td>
+        <td><div class="score"><div class="bar"><i style="width:82%;background:var(--green)"></i></div>82</div></td>
+        <td>Token tersandi Keystore, backup mati, token kedaluwarsa, logout semua perangkat, OTP tidak dilog</td></tr>
+    <tr><td>Kelayakan &amp; model bisnis</td>
+        <td><div class="score"><div class="bar"><i style="width:35%;background:var(--red)"></i></div>35</div></td>
+        <td><div class="score"><div class="bar"><i style="width:74%;background:var(--green)"></i></div>74</div></td>
+        <td>Premium tidak bisa diaktifkan sendiri, alamat server bisa diubah + validasi HTTPS, APK rilis bertanda tangan</td></tr>
+    <tr><td>UI/UX</td>
+        <td><div class="score"><div class="bar"><i style="width:72%;background:var(--amber)"></i></div>72</div></td>
+        <td><div class="score"><div class="bar"><i style="width:84%;background:var(--green)"></i></div>84</div></td>
+        <td>Cakupan bahasa ditampilkan jujur, triple angka kalori dihapus, aksesibilitas dirapikan</td></tr>
+    <tr><td>Kualitas kode</td>
+        <td><div class="score"><div class="bar"><i style="width:68%;background:var(--amber)"></i></div>68</div></td>
+        <td><div class="score"><div class="bar"><i style="width:76%;background:var(--green)"></i></div>76</div></td>
+        <td>40+ teks hardcoded → resource, penyimpanan terpusat di <code>SecurePrefs</code></td></tr>
+    <tr><td>Pengujian</td>
+        <td><div class="score"><div class="bar"><i style="width:25%;background:var(--red)"></i></div>25</div></td>
+        <td><div class="score"><div class="bar"><i style="width:70%;background:var(--green)"></i></div>70</div></td>
+        <td>10 unit test baru + 6 feature test keamanan + CI untuk keduanya</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">2</span>Temuan P0 — sudah ditutup</h2>
+
+<h3>2.1 Token login disimpan plaintext + <code>allowBackup="true"</code></h3>
+<table>
+  <tbody>
+    <tr><th style="width:130px">Masalah</th><td>Token Bearer, email, nomor HP, dan catatan kesehatan ada di <code>SharedPreferences</code> polos; <code>adb backup</code> bisa menarik semuanya. Fitur kunci aplikasi (biometrik) tidak melindungi apa pun terhadap hal ini.</td></tr>
+    <tr><th>Perbaikan</th><td><code>SecurePrefs</code> + <code>KeystoreCodec</code>: AES-256-GCM dengan kunci di Android Keystore, migrasi otomatis nilai lama. <code>allowBackup="false"</code>, seluruh domain dikecualikan di <code>backup_rules.xml</code> dan <code>data_extraction_rules.xml</code>.</td></tr>
+    <tr><th>Dipasang di</th><td><code>nutridiet_api</code> (token), <code>nutridiet_log</code> (makanan/berat/air), <code>nutridiet_integrations</code> (Health Connect)</td></tr>
+    <tr><th>Bukti</th><td>6 unit test di <code>SecurePrefsTest.kt</code> — termasuk test yang memastikan nilai <em>tidak</em> tersimpan sebagai teks biasa dan nilai lama ikut disandikan</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 Premium bisa diaktifkan gratis</h3>
+<table>
+  <tbody>
+    <tr><th style="width:130px">Masalah</th><td><code>POST /api/plan/orders/{id}/pay</code> menandai pesanan lunas dan mengaktifkan Premium tanpa uang berpindah.</td></tr>
+    <tr><th>Perbaikan</th><td>Endpoint menolak pengguna (403, <code>status: pending</code>). Pengaktifan hanya lewat panel admin. Tombol di aplikasi sekarang "Ajukan paket ini" dan berubah jadi "Menunggu verifikasi admin" bila sudah ada pesanan.</td></tr>
+    <tr><th>Bukti</th><td>Uji langsung: <code>HTTP=403</code>, lalu <code>GET /api/plan</code> → <code>plan=free</code>, <code>is_premium=false</code>. Feature test: <code>test_pengguna_tidak_bisa_mengaktifkan_premium_sendiri</code>.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.3 Aplikasi hanya hidup di laptop pengembang</h3>
+<table>
+  <tbody>
+    <tr><th style="width:130px">Masalah</th><td>Base URL terkunci <code>http://127.0.0.1:8000/api/</code>, satu-satunya jalan adalah <code>adb reverse</code>. Alamat server tidak bisa diubah tanpa build ulang.</td></tr>
+    <tr><th>Perbaikan</th><td>Baris baru <b>Profil → Alamat Server</b> dengan validasi: <code>http</code> hanya untuk loopback (<code>127.0.0.1</code>, <code>localhost</code>, <code>10.0.2.2</code>), host lain wajib <code>https</code>. Alamat lama yang tidak lolos validasi diabaikan.</td></tr>
+    <tr><th>Bukti</th><td>4 test di <code>ApiConfigUrlTest.kt</code></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">3</span>Temuan P1 — sudah ditutup</h2>
+<table>
+  <thead><tr><th style="width:210px">Temuan</th><th>Perbaikan</th><th style="width:120px">Status</th></tr></thead>
+  <tbody>
+    <tr><td>Token Sanctum berlaku selamanya</td><td><code>sanctum.expiration</code> = 30 hari (env <code>SANCTUM_EXPIRATION</code>)</td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>Tidak ada cara mencabut sesi HP lain</td><td><code>POST /api/logout-all</code> + tombol "Keluar dari semua perangkat"</td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>Kode OTP ditulis ke log</td><td>Default mati; hanya <code>OTP_LOG_CODE=true</code> yang menyalakan</td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>401 dilaporkan sebagai 500</td><td>Handler <code>AuthenticationException</code> di <code>bootstrap/app.php</code></td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>Klaim "12 bahasa", 7 di antaranya 30%</td><td>Cakupan ditampilkan per bahasa (<code>Русский (Rusia) · 27%</code>) + catatan bahwa teks belum diterjemahkan tetap Bahasa Indonesia</td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>167 ikon tanpa deskripsi aksesibel</td><td>67 deskripsi bermakna → <code>@string/…</code>; 69 ikon dekoratif → <code>@null</code> + <code>importantForAccessibility="no"</code></td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>40+ teks hardcoded di Kotlin</td><td>Dipindah ke <code>strings.xml</code> (OTP, privasi, onboarding, sinkronisasi, profil)</td><td><span class="pill ok">Selesai</span></td></tr>
+    <tr><td>Tiga angka kalori saling menimpa di Beranda</td><td>Baris "Batas kalori" dihapus; target tinggal di cincin + teks sisa</td><td><span class="pill ok">Selesai</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">4</span>Build rilis &amp; pengujian otomatis</h2>
+<div class="grid2">
+  <div>
+    <h3>Build rilis</h3>
+    <ul>
+      <li><code>isMinifyEnabled = true</code>, <code>isShrinkResources = true</code></li>
+      <li><code>proguard-rules.pro</code> diisi: ML Kit, Health Connect, Credentials, <code>Parcelable</code>, <code>enum</code>, <code>org.json</code></li>
+      <li>Penandatanganan lewat <code>keystore.properties</code> (git-ignored) + panduan <code>docs/release-build.md</code></li>
+      <li>APK rilis <b>sudah dipasang dan dijalankan</b> di perangkat uji: Beranda tampil dengan data asli, tanpa crash</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Hasil pengujian</h3>
+    <pre>Android : 63 unit test, 0 gagal
+          ./gradlew :app:testDebugUnitTest
+
+Backend : 8 test, 21 assertion, OK
+          php vendor/bin/phpunit --testdox
+
+Rilis   : assembleRelease OK (2m 13s)
+Device  : install OK, MainActivity tampil,
+          logcat tanpa FATAL EXCEPTION</pre>
+  </div>
+</div>
+<p class="small">CI ditambahkan di <code>.github/workflows/android.yml</code> dan
+<code>backend.yml</code> supaya regresi ketahuan sebelum demo.</p>
+
+<h2><span class="num">5</span>Melihat sendiri saat sidang (urutan demo aman)</h2>
+<pre>1. bash scripts/dev-usb.sh
+   → cek device, nyalakan Laravel kalau mati, pasang adb reverse, tes dari HP, buka app
+
+2. curl http://127.0.0.1:8000/api/nutrition      → HTTP 401 JSON (bukan 500)
+
+3. POST /api/plan/orders/{id}/pay (token user)   → HTTP 403, premium tetap free
+
+4. Profil → Keluar dari semua perangkat          → semua token dicabut (401 setelahnya)
+
+5. Profil → Alamat Server → isi http://situs-lain → ditolak, minta https
+
+6. Profil → Bahasa                               → cakupan terjemahan tampil per bahasa</pre>
+
+<h2><span class="num">6</span>Yang sengaja tidak dikerjakan (dan alasannya)</h2>
+<div class="warn">
+  <b>MySQL <code>root</code> tanpa password — keputusan pemilik proyek.</b> Aplikasi hanya
+  untuk demo lokal, tidak dibuka ke internet. Dicatat sebagai risiko yang diterima di
+  <code>backend(laravel)/nutridiet-admin/docs/keamanan.md</code> §7, bukan disembunyikan.
+  Wajib diganti sebelum hosting.
+</div>
+<table>
+  <thead><tr><th style="width:190px">Item</th><th>Alasan ditunda</th><th style="width:90px">Prioritas</th></tr></thead>
+  <tbody>
+    <tr><td>Server <code>php -S</code> (satu thread)</td><td>Butuh Apache/Nginx + php-fpm; mengubah konfigurasi sistem di luar proyek. Untuk demo satu pengguna sudah cukup.</td><td><span class="pill p2">P2</span></td></tr>
+    <tr><td>Refactor <code>NutridietApi.kt</code> (877 baris) &amp; <code>MainActivity.kt</code> (664)</td><td>Refactor besar berisiko merusak alur yang sudah stabil menjelang seminar. Sudah dicatat sebagai utang teknis.</td><td><span class="pill p2">P2</span></td></tr>
+    <tr><td>Terjemahan penuh 12 bahasa</td><td>Butuh penerjemah manusia; klaimnya sudah dibuat jujur (cakupan ditampilkan). Prioritas: <code>values-en</code> 64% → 100%.</td><td><span class="pill p1">P1</span></td></tr>
+    <tr><td>HTTPS di domain nyata</td><td>Butuh hosting/tunnel berbayar; aplikasi sudah menolak HTTP untuk host non-loopback sehingga tidak ada jalan pintas tidak aman.</td><td><span class="pill p2">P2</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">7</span>Pertanyaan penguji yang sekarang bisa dijawab dengan bukti</h2>
+<table>
+  <thead><tr><th style="width:44%">Pertanyaan</th><th>Jawaban + bukti</th></tr></thead>
+  <tbody>
+    <tr><td>"Biometrik ada, tapi token plaintext — bagaimana?"</td><td>Token sekarang tersandi AES-GCM di Keystore, dan backup dimatikan. <code>SecurePrefs.kt</code> + <code>SecurePrefsTest.kt</code>.</td></tr>
+    <tr><td>"Bisa jadi Premium tanpa bayar?"</td><td>Tidak. Endpoint menolak (403), pengaktifan hanya oleh admin. <code>ApiSecurityTest.php</code>.</td></tr>
+    <tr><td>"Aplikasi ini dipakai dari mana oleh orang lain?"</td><td>Alamat server bisa diubah dari Profil; host non-loopback wajib https. Batasannya jujur: belum ada hosting publik.</td></tr>
+    <tr><td>"Berapa persen UI tersedia dalam bahasa Rusia?"</td><td>27%, ditampilkan di daftar bahasa. <code>docs/i18n.md</code>.</td></tr>
+    <tr><td>"Bukti pengujiannya mana?"</td><td>63 unit test Android + 8 feature test backend, semuanya lulus; CI disiapkan untuk keduanya.</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  Dibuat setelah audit kode dan pengujian di perangkat nyata (Xiaomi 21061110AG, Android 13)
+  melalui <code>adb reverse</code>. Semua angka di halaman ini berasal dari hasil build/test
+  yang benar-benar dijalankan, bukan estimasi.
+</footer>
+
+</div>
+</body>
+</html>

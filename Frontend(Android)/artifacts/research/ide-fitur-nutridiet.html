@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ide Fitur Nutridiet</title>
+<style>
+  :root{
+    --bg:#f7faf7; --surface:#ffffff; --ink:#16221b; --muted:#5a6b60;
+    --primary:#2b674c; --soft:#e5f1e9; --line:#dfe8e1;
+    --water:#43879b; --warn:#b4682f; --grade:#7a5ea8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:34px 22px 24px;background:linear-gradient(180deg,#eaf4ec,#f7faf7);
+         border-bottom:1px solid var(--line)}
+  h1{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);max-width:70ch;font-size:14px}
+  main{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  section h2{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
+  section .dot{width:9px;height:9px;border-radius:50%;background:var(--primary);flex:none}
+  section .why{margin:0 0 12px;color:var(--muted);font-size:12px}
+  ol{margin:0;padding-left:18px}
+  li{margin:0 0 9px;font-size:13.5px}
+  li b{display:block;font-size:13.5px}
+  li span{color:var(--muted);font-size:12.5px}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;
+       padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
+  .t1{background:var(--soft);color:var(--primary)}
+  .t2{background:#fdf0e4;color:var(--warn)}
+  .t3{background:#efe9f8;color:var(--grade)}
+  .t4{background:#e6f1f4;color:var(--water)}
+  footer{max-width:1080px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px;font-size:12px;color:var(--muted)}
+  .legend b{font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>60 ide fitur Nutridiet</h1>
+  <p>Disusun dari yang sudah ada di aplikasi (pencatatan makanan, air 3 sesi, Health Connect, katalog 3.861 makanan, komunitas, capaian). Kolom kecil di tiap ide adalah alasan mengapa fitur itu layak dibuat, bukan deskripsi panjang.</p>
+</header>
+
+<main>
+<div class="legend">
+  <span><b class="tag t1">CEPAT</b> 1–2 hari, data sudah tersedia</span>
+  <span><b class="tag t2">SEDANG</b> perlu layar baru / API baru</span>
+  <span><b class="tag t3">BESAR</b> perlu backend atau model</span>
+  <span><b class="tag t4">SOSIAL</b> melibatkan pengguna lain</span>
+</div>
+
+<div class="grid">
+
+<section>
+  <h2><span class="dot"></span>Pencatatan yang lebih cepat</h2>
+  <p class="why">Keputusan pengguna: berhenti mencatat karena terlalu banyak ketukan.</p>
+  <ol>
+    <li><b>Pindai struk belanja <span class="tag t3">BESAR</span></b><span>OCR nama produk → cocokkan ke katalog. Satu struk bisa jadi 10 catatan.</span></li>
+    <li><b>Foto piring + porsi tebak otomatis <span class="tag t3">BESAR</span></b><span>Model memperkirakan jenis dan gram, pengguna hanya mengoreksi.</span></li>
+    <li><b>Catat per resep <span class="tag t2">SEDANG</span></b><span>Simpan resep (bahan + porsi), catat sekali untuk seluruh keluarga.</span></li>
+    <li><b>Duplikat hari kemarin <span class="tag t1">CEPAT</span></b><span>Menu harian sering berulang; satu tombol untuk seluruh hari.</span></li>
+    <li><b>Cari dengan suara <span class="tag t2">SEDANG</span></b><span>"nasi goreng dua porsi" langsung mengisi nama, jumlah, satuan.</span></li>
+    <li><b>Widget layar utama <span class="tag t2">SEDANG</span></b><span>Sisa kalori + tombol catat tanpa membuka aplikasi.</span></li>
+    <li><b>Pintasan cepat dari notifikasi <span class="tag t1">CEPAT</span></b><span>Pengingat makan membawa langsung ke kolom pencatatan.</span></li>
+    <li><b>Scan barcode kemasan <span class="tag t2">SEDANG</span></b><span>Katalog BPOM sudah 3.861 baris; barcode menutup sisanya.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Target &amp; rencana</h2>
+  <p class="why">Keputusan pengguna: tidak tahu apakah angka targetnya masuk akal.</p>
+  <ol>
+    <li><b>Simulasi target <span class="tag t1">CEPAT</span></b><span>Geser berat tujuan → lihat perkiraan tanggal tercapai.</span></li>
+    <li><b>Target per hari latihan vs istirahat <span class="tag t2">SEDANG</span></b><span>Kalori dan karbo berbeda di hari olahraga.</span></li>
+    <li><b>Rencana makan mingguan <span class="tag t3">BESAR</span></b><span>Menu 7 hari dari katalog, otomatis jadi daftar belanja.</span></li>
+    <li><b>Daftar belanja dari menu <span class="tag t2">SEDANG</span></b><span>Hasil samping rencana makan yang langsung berguna.</span></li>
+    <li><b>Pola makan (intermittent fasting) <span class="tag t2">SEDANG</span></b><span>Jendela makan 16:8 dengan penghitung waktu.</span></li>
+    <li><b>Fase naik/turun berat <span class="tag t2">SEDANG</span></b><span>Bulk, cut, maintenance dengan target berbeda per fase.</span></li>
+    <li><b>Target mikronutrien <span class="tag t3">BESAR</span></b><span>Serat, natrium, gula tambah — perlu data gizi lebih lengkap.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Analitik &amp; wawasan</h2>
+  <p class="why">Keputusan pengguna: ragu apakah usahanya berdampak.</p>
+  <ol>
+    <li><b>Grafik berat vs kalori <span class="tag t1">CEPAT</span></b><span>Dua garis, satu sumbu waktu: sebab dan akibat terlihat.</span></li>
+    <li><b>Rata-rata bergerak 7 hari <span class="tag t1">CEPAT</span></b><span>Menghilangkan noise harian yang bikin panik.</span></li>
+    <li><b>Pola hari terlemah <span class="tag t1">CEPAT</span></b><span>"Sabtu selalu lewat target" — temuan yang bisa ditindak.</span></li>
+    <li><b>Kecukupan protein per hari latihan <span class="tag t2">SEDANG</span></b><span>Kelompok pengguna yang paling peduli angka protein.</span></li>
+    <li><b>Skor kualitas makan <span class="tag t3">BESAR</span></b><span>Satu angka dari keragaman bahan, serat, dan gula.</span></li>
+    <li><b>Perbandingan bulan <span class="tag t1">CEPAT</span></b><span>Bulan ini vs bulan lalu dalam satu kartu.</span></li>
+    <li><b>Laporan PDF bulanan <span class="tag t2">SEDANG</span></b><span>Untuk dibawa ke dokter atau ahli gizi.</span></li>
+    <li><b>Korelasi tidur vs nafsu makan <span class="tag t3">BESAR</span></b><span>Data Health Connect sudah menyimpan tidur.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Kebiasaan &amp; motivasi</h2>
+  <p class="why">Keputusan pengguna: berhenti setelah 2–3 minggu.</p>
+  <ol>
+    <li><b>Pohon/streak yang tumbuh <span class="tag t2">SEDANG</span></b><span>Visual abstrak, bukan emoji, yang terlihat maju tiap hari.</span></li>
+    <li><b>Tantangan 7 hari <span class="tag t2">SEDANG</span></b><span>Contoh: protein 100 g tiap hari selama seminggu.</span></li>
+    <li><b>Kembali setelah bolong <span class="tag t1">CEPAT</span></b><span>Kalimat pemulihan, bukan rasa bersalah, saat streak putus.</span></li>
+    <li><b>Jurnal satu baris <span class="tag t1">CEPAT</span></b><span>"Hari ini berat karena..." — konteks yang tidak tertangkap angka.</span></li>
+    <li><b>Hadiah nyata dari pencapaian <span class="tag t3">BESAR</span></b><span>Diskon langganan/premium ditukar poin.</span></li>
+    <li><b>Pengingat cerdas <span class="tag t2">SEDANG</span></b><span>Hanya berbunyi kalau memang belum mencatat, bukan jam tetap.</span></li>
+    <li><b>Mode puasa/Ramadan <span class="tag t2">SEDANG</span></b><span>Jadwal sahur–buka dengan target berbeda.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Sosial &amp; dukungan</h2>
+  <p class="why">Keputusan pengguna: butuh yang mengingatkan, bukan aplikasi.</p>
+  <ol>
+    <li><b>Partner akuntabilitas <span class="tag t4">SOSIAL</span></b><span>Satu teman bisa melihat ringkasan target (bukan detail).</span></li>
+    <li><b>Tantangan komunitas <span class="tag t4">SOSIAL</span></b><span>Papan peringkat langkah/protein mingguan di layar Komunitas.</span></li>
+    <li><b>Bagikan kartu capaian <span class="tag t1">CEPAT</span></b><span>Gambar rapi untuk WhatsApp/Instagram, gratis promosi.</span></li>
+    <li><b>Coach manusia (chat) <span class="tag t4">SOSIAL</span></b><span>Layar Coach sudah ada; tinggal alur berlangganan.</span></li>
+    <li><b>Grup keluarga <span class="tag t3">BESAR</span></b><span>Masak sekali, catat untuk beberapa orang.</span></li>
+    <li><b>Resep dari pengguna <span class="tag t3">BESAR</span></b><span>Resep dengan gizi yang sudah dihitung, bisa dicatat 1 ketuk.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Integrasi &amp; data</h2>
+  <p class="why">Keputusan pengguna: malas memasukkan data dua kali.</p>
+  <ol>
+    <li><b>Impor dari aplikasi lain <span class="tag t2">SEDANG</span></b><span>CSV MyFitnessPal / Google Fit.</span></li>
+    <li><b>Sinkron jam tangan lebih lengkap <span class="tag t2">SEDANG</span></b><span>Denyut jantung saat olahraga, bukan hanya langkah.</span></li>
+    <li><b>Ekspor ke ahli gizi <span class="tag t1">CEPAT</span></b><span>CSV sudah ada; tambahkan tautan aman yang kedaluwarsa.</span></li>
+    <li><b>Cadangkan otomatis <span class="tag t2">SEDANG</span></b><span>Salinan harian ke server, pulihkan saat ganti HP.</span></li>
+    <li><b>Mode offline penuh <span class="tag t2">SEDANG</span></b><span>Katalog sudah offline; sisanya antrean yang lebih rapi.</span></li>
+    <li><b>API publik untuk web admin <span class="tag t3">BESAR</span></b><span>Satu sumber data untuk Android dan web.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Aksesibilitas &amp; kepercayaan</h2>
+  <p class="why">Keputusan pengguna: aplikasi kesehatan dipercaya hanya kalau jelas.</p>
+  <ol>
+    <li><b>Tanda "nilai perkiraan" di katalog <span class="tag t1">CEPAT</span></b><span>1.816 makanan baru diisi estimasi; harus jujur.</span></li>
+    <li><b>Ukuran teks besar &amp; kontras <span class="tag t1">CEPAT</span></b><span>Banyak pengguna 40+ dengan penglihatan menurun.</span></li>
+    <li><b>Pembaca layar yang rapi <span class="tag t2">SEDANG</span></b><span>Label untuk setiap cincin progres dan grafik.</span></li>
+    <li><b>Mode satu tangan <span class="tag t1">CEPAT</span></b><span>Aksi utama di setengah bawah layar.</span></li>
+    <li><b>Pusat bantuan di dalam aplikasi <span class="tag t1">CEPAT</span></b><span>Sudah dibuat: FAQ, privasi, layanan pelanggan.</span></li>
+    <li><b>Transparansi perhitungan <span class="tag t1">CEPAT</span></b><span>Ketuk angka target → lihat rumusnya (BMR, aktivitas, defisit).</span></li>
+    <li><b>Peringatan kesehatan <span class="tag t2">SEDANG</span></b><span>Defisit terlalu agresif atau berat turun terlalu cepat.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="dot"></span>Monetisasi yang tidak mengganggu</h2>
+  <p class="why">Keputusan pengguna: mau bayar kalau jelas manfaatnya.</p>
+  <ol>
+    <li><b>Premium: laporan &amp; rencana makan <span class="tag t2">SEDANG</span></b><span>Yang dibayar adalah keluaran, bukan sekadar menghilangkan iklan.</span></li>
+    <li><b>Uji coba 7 hari tanpa kartu <span class="tag t1">CEPAT</span></b><span>Menurunkan hambatan mencoba.</span></li>
+    <li><b>Kode undangan teman <span class="tag t2">SEDANG</span></b><span>Pertumbuhan tanpa iklan berbayar.</span></li>
+    <li><b>Donasi sekali bayar <span class="tag t1">CEPAT</span></b><span>Untuk pengguna yang tidak mau langganan.</span></li>
+  </ol>
+</section>
+
+</div>
+</main>
+
+<footer>
+  Semua ide memakai data yang sudah dikumpulkan aplikasi ini (catatan makanan, air, aktivitas, Health Connect, katalog, capaian). Yang bertanda CEPAT bisa dikerjakan tanpa perubahan backend.
+</footer>
+</body>
+</html>

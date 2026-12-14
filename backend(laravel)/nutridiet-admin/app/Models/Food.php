@@ -15,10 +15,18 @@ class Food extends Model
         'name', 'category', 'calories', 'protein_g', 'carbs_g',
         'fat_g', 'fiber_g', 'serving_size_ml', 'description',
         'is_active', 'created_by',
+        'basis_grams', 'is_packaged', 'package_label', 'package_code', 'package_code_type',
+        'source', 'package_registrar', 'package_valid_until', 'package_verified_at',
+        'nutrition_ready',
     ];
 
     protected $casts = [
         'calories' => 'integer',
+        'basis_grams' => 'integer',
+        'is_packaged' => 'boolean',
+        'nutrition_ready' => 'boolean',
+        'package_valid_until' => 'date',
+        'package_verified_at' => 'datetime',
         'protein_g' => 'float',
         'carbs_g' => 'float',
         'fat_g' => 'float',
@@ -44,5 +52,11 @@ class Food extends Model
         }
         return $query->where('name', 'like', '%' . $search . '%')
             ->orWhere('category', 'like', '%' . $search . '%');
+    }
+
+    /** Satuan yang bisa dipakai saat mencatat makanan ini. */
+    public function units()
+    {
+        return $this->hasMany(FoodUnit::class)->orderBy('sort_order');
     }
 }

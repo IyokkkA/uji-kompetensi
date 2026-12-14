@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Cadangan Android (API < 31).
+
+   Aplikasi ini menyimpan token login dan catatan kesehatan. Isi preferensi sudah
+   tersandi (SecurePrefs), tetapi berkas tersandi tetap bisa dipulihkan ke perangkat
+   lain bersama kuncinya kalau ikut dicadangkan, jadi seluruh preferensi dikecualikan.
+
+   `android:allowBackup="false"` di manifest sudah mematikan `adb backup`; berkas ini
+   menjadi lapisan kedua untuk perangkat yang mengabaikan flag tersebut.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="file" path="." />
+</full-backup-content>

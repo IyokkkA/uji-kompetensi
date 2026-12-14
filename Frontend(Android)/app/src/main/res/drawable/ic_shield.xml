@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Perisai: ikon untuk kolom verifikasi keamanan (CAPTCHA). -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M12,2.5L4.5,5.4v6.1c0,4.6 3.2,8.8 7.5,9.9c4.3,-1.1 7.5,-5.3 7.5,-9.9V5.4L12,2.5zM12,4.7l5.5,2.1v4.7c0,3.5 -2.3,6.8 -5.5,7.9c-3.2,-1.1 -5.5,-4.4 -5.5,-7.9V6.8L12,4.7z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M10.9,14.6l-2.3,-2.3l-1.1,1.1l3.4,3.4l5.3,-5.3l-1.1,-1.1z" />
+</vector>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan Aktifkan Login Google — NutriDiet</title>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e8ecf3;--dim:#9aa4b6;--acc:#5bd6a2;--warn:#ffb454}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 18px}
+  .wrap{max-width:820px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--dim);margin:0 0 26px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+  .step h2{font-size:17px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+  .n{background:var(--acc);color:#08210f;font-weight:700;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none}
+  ol{margin:8px 0 0 20px;padding:0}
+  li{margin:6px 0}
+  .val{display:flex;gap:8px;align-items:center;background:#0b0d11;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:8px 0;font:13px/1.4 ui-monospace,Consolas,monospace;word-break:break-all}
+  .val span{flex:1}
+  button{background:#232936;color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:6px 10px;font-size:12px;cursor:pointer;flex:none}
+  button:hover{background:#2c3444}
+  .ok{color:var(--acc)}
+  .warn{background:#251d0e;border-color:#4a381a}
+  a{color:#7fb0ff}
+  .foot{color:var(--dim);font-size:14px;margin-top:22px}
+  code{background:#0b0d11;padding:2px 6px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Buka kunci Login Google — 3 menit</h1>
+  <p class="sub">Kode aplikasi sudah selesai. Yang kurang hanya <strong>kredensial OAuth</strong> milik akun Google Anda. Tanpa itu Google menolak mengeluarkan token, dan aplikasi menampilkan pesan “Login Google belum aktif”.</p>
+
+  <div class="step">
+    <h2><span class="n">1</span> OAuth consent screen</h2>
+    <ol>
+      <li>Buka <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank">console.cloud.google.com → OAuth consent screen</a></li>
+      <li>Buat project baru (nama bebas, mis. <code>NutriDiet</code>)</li>
+      <li>User type <strong>External</strong> → Create</li>
+      <li>Isi App name <code>NutriDiet</code>, support email, developer email → Save and continue sampai selesai</li>
+      <li><strong>Test users → Add users</strong> → masukkan Gmail yang dipakai login → Save</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">2</span> Buat OAuth client “Web application”</h2>
+    <ol>
+      <li>Buka <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Credentials</a> → <strong>Create credentials → OAuth client ID</strong></li>
+      <li>Application type: <strong>Web application</strong>, Name: <code>NutriDiet Web</code></li>
+      <li>Create → <strong>salin Client ID</strong> (bentuknya <code>…apps.googleusercontent.com</code>)</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">3</span> Buat OAuth client “Android”</h2>
+    <ol>
+      <li>Create credentials → OAuth client ID → <strong>Android</strong></li>
+      <li>Isi Name <code>NutriDiet Android</code>, lalu tempel dua nilai ini:</li>
+    </ol>
+    <div class="val"><span id="pkg">com.example.nutridietapp</span><button data-c="pkg">Salin</button></div>
+    <div class="val"><span id="sha">E1:29:BE:8A:73:4D:4A:3F:02:34:6D:02:16:20:EE:F5:98:4B:05:6A</span><button data-c="sha">Salin</button></div>
+    <p style="color:var(--dim);font-size:14px;margin:8px 0 0">SHA‑1 di atas berasal dari keystore rilis <code>nutridiet-release.jks</code> — sama dengan APK yang terpasang di HP Anda.</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">4</span> Pasang di server (1 perintah)</h2>
+    <div class="val"><span id="cmd">scripts\set-google.cmd TEMPEL_CLIENT_ID_WEB_DI_SINI</span><button data-c="cmd">Salin</button></div>
+    <p style="color:var(--dim);font-size:14px;margin:8px 0 0">Dijalankan di <strong>Command Prompt</strong> dari folder <code>D:\uji kompetensi\Frontend(Android)</code>. Bisa juga: tarik file <code>google-services.json</code> ke atas <code>scripts\set-google.cmd</code>. Skrip menulis <code>.env</code>, menjalankan <code>config:clear</code>, lalu menampilkan hasil <code>/api/config</code> sebagai bukti.</p>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">B</span> Jalur Firebase (kalau lebih suka)</h2>
+    <p style="margin:0 0 8px;color:var(--dim)">Firebase membuat Client ID yang <strong>sama jenisnya</strong> secara otomatis, termasuk OAuth client Android dari package + SHA‑1 yang Anda isi. Aplikasi tidak perlu SDK Firebase.</p>
+    <ol>
+      <li><a href="https://console.firebase.google.com/" target="_blank">console.firebase.google.com</a> → <strong>Add project</strong> (nama bebas, Analytics boleh dimatikan)</li>
+      <li><strong>Add app → Android</strong> → package <code>com.example.nutridietapp</code> + SHA‑1 di atas → <strong>Register app</strong> → unduh <code>google-services.json</code> (SDK tidak perlu dipasang)</li>
+      <li><strong>Build → Authentication → Get started → Sign-in method → Google → Enable</strong></li>
+      <li>Jalankan satu perintah (skrip membaca <code>client_type = 3</code> dari file itu):</li>
+    </ol>
+    <div class="val"><span id="fbcmd">scripts\set-google.cmd "%USERPROFILE%\Downloads\google-services.json"</span><button data-c="fbcmd">Salin</button></div>
+  </div>
+
+  <div class="step ok">
+    <h2><span class="n">✓</span> Selesai</h2>
+    <p style="margin:0">Buka aplikasi → <strong>Masuk</strong> → <strong>Lanjutkan dengan Google</strong> → pilih akun. Akun baru: isi profil sekali. Akun yang sudah pernah masuk: langsung Beranda. Tanpa OTP, tanpa build ulang APK.</p>
+  </div>
+
+  <div class="step warn">
+    <h2><span class="n">!</span> Kalau macet</h2>
+    <ul style="margin:8px 0 0 20px;padding:0">
+      <li><strong>“Access blocked / app not verified”</strong> → email Anda belum masuk <em>Test users</em> (langkah 1.5).</li>
+      <li><strong>“Cannot find a matching credential”</strong> → Client ID Android belum dibuat, atau SHA‑1 salah (pakai SHA‑1 di langkah 3, bukan SHA‑1 debug).</li>
+      <li><strong>“Login Google belum aktif”</strong> masih muncul → <code>/api/config</code> masih kosong: server belum di-<code>config:clear</code>.</li>
+      <li><strong>Masih butuh waktu untuk sidang?</strong> Login email/sandi sudah berfungsi penuh — Google bisa diaktifkan sesudahnya tanpa mengubah kode.</li>
+    </ul>
+  </div>
+
+  <p class="foot">Halaman ini tersimpan lokal di komputer Anda: <code>artifacts/sidang/panduan-login-google.html</code></p>
+</div>
+<script>
+document.querySelectorAll('button[data-c]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.getAttribute('data-c')).textContent.trim();
+    navigator.clipboard.writeText(t).then(function () {
+      var old = b.textContent; b.textContent = 'Tersalin'; b.disabled = true;
+      setTimeout(function () { b.textContent = old; b.disabled = false; }, 1200);
+    });
+  });
+});
+</script>
+</body>
+</html>

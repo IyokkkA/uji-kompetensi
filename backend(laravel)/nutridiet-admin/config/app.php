@@ -123,4 +123,20 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Kode OTP di Log
+    |--------------------------------------------------------------------------
+    |
+    | Dulu kode OTP selalu ditulis ke storage/logs/laravel.log saat APP_ENV=local.
+    | Itu praktis untuk demo tanpa SMTP, tetapi membuat kode verifikasi (yang setara
+    | kata sandi sementara) tersimpan sebagai teks biasa di disk.
+    |
+    | Sekarang mati secara default dan hanya menyala kalau diminta eksplisit:
+    | OTP_LOG_CODE=true di .env. Jangan pernah menyalakannya pada data pengguna asli.
+    |
+    */
+
+    'otp_log_code' => env('OTP_LOG_CODE', false),
+
 ];

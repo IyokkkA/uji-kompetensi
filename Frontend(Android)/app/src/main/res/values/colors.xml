@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================= -->
+    <!-- Nutridiet Vitality - light palette                            -->
+    <!-- ============================================================= -->
+
+    <!-- Core Material surface tiers -->
+    <color name="surface">#FBFCF9</color>
+    <color name="surface_dim">#D9E2D9</color>
+    <color name="surface_bright">#FBFCF9</color>
+    <color name="surface_container_lowest">#FFFFFF</color>
+    <color name="surface_container_low">#F7F9F5</color>
+    <color name="surface_container">#F0F3EE</color>
+    <color name="surface_container_high">#E8EDE7</color>
+    <color name="surface_container_highest">#DDE5DC</color>
+    <color name="on_surface">#18271F</color>
+    <color name="on_surface_variant">#53635A</color>
+    <color name="inverse_surface">#29352E</color>
+    <color name="inverse_on_surface">#F0F3EF</color>
+    <color name="outline">#738379</color>
+    <color name="outline_variant">#C8D1C9</color>
+    <color name="surface_tint">#2B674C</color>
+
+    <!-- Primary / brand -->
+    <color name="primary">#2B674C</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#E5F1E9</color>
+    <color name="on_primary_container">#163D2C</color>
+    <color name="inverse_primary">#B3D7BE</color>
+    <color name="brand_green">#3F795D</color>
+
+    <!-- Secondary -->
+    <color name="secondary">#557C62</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#E1EEE2</color>
+    <color name="on_secondary_container">#1D4731</color>
+
+    <!-- Tertiary -->
+    <color name="tertiary">#A86443</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#F5E6DC</color>
+    <color name="on_tertiary_container">#53301F</color>
+
+    <!-- Error -->
+    <color name="error">#B3261E</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#F9DEDC</color>
+    <color name="on_error_container">#410E0B</color>
+
+    <!-- Fixed accents -->
+    <color name="primary_fixed">#D9EBDD</color>
+    <color name="primary_fixed_dim">#BEDCC7</color>
+    <color name="on_primary_fixed">#0E2F1F</color>
+    <color name="on_primary_fixed_variant">#28543D</color>
+    <color name="secondary_fixed">#DEEBDD</color>
+    <color name="secondary_fixed_dim">#C4DCC8</color>
+    <color name="on_secondary_fixed">#132F1D</color>
+    <color name="on_secondary_fixed_variant">#355540</color>
+    <color name="tertiary_fixed">#F3DED1</color>
+    <color name="tertiary_fixed_dim">#E6C6B2</color>
+    <color name="on_tertiary_fixed">#32190E</color>
+    <color name="on_tertiary_fixed_variant">#6A3D26</color>
+
+    <!-- Background -->
+    <color name="background">#F6F8F5</color>
+    <color name="on_background">#18271F</color>
+    <color name="surface_variant">#F0F3EE</color>
+
+    <!-- App semantic tokens -->
+    <color name="text_primary">#1C2C22</color>
+    <color name="text_secondary">#5F7065</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E2E9E2</color>
+    <color name="divider">#E9EEE8</color>
+    <color name="input_bg">#F4F7F3</color>
+
+    <!-- Bottom navigation -->
+    <color name="nav_surface">#FFFFFF</color>
+    <color name="nav_border">#E0E8E0</color>
+    <color name="nav_active">#2B674C</color>
+    <color name="nav_inactive">#708077</color>
+    <color name="nav_indicator">#E4F1E9</color>
+    <color name="nav_ripple">#1A2B674C</color>
+
+    <!-- Chips -->
+    <color name="chip_active_bg">@color/primary</color>
+    <color name="chip_active_text">#FFFFFF</color>
+    <color name="chip_active_border">@color/primary</color>
+    <color name="chip_inactive_bg">#FFFFFF</color>
+    <color name="chip_inactive_text">#1C2C22</color>
+    <color name="chip_inactive_border">#D5DED5</color>
+
+    <!-- Buttons -->
+    <color name="button_primary_bg">#2B674C</color>
+    <color name="button_primary_text">#FFFFFF</color>
+    <color name="button_tonal_bg">#E5F1E9</color>
+    <color name="button_tonal_text">#245B42</color>
+
+    <!-- Legacy aliases kept for existing screens -->
+    <color name="primary_light">#1A2B674C</color>
+    <color name="primary_dark">#163D2C</color>
+    <color name="secondary_light">#1A557C62</color>
+    <color name="surface_disabled">#E4EAE3</color>
+    <color name="on_primary_dark">#163D2C</color>
+
+    <!-- Status -->
+    <color name="success">#2F7C5A</color>
+    <color name="success_light">#E1EEE2</color>
+    <color name="warning">#A96716</color>
+    <color name="info">#3B7D8D</color>
+
+    <!-- Nutrition macro colours -->
+    <color name="calorie">#2B674C</color>
+    <color name="protein">#B97226</color>
+    <color name="carbs">#A8801C</color>
+    <color name="fat">#B45B54</color>
+    <color name="water">#43879B</color>
+    <color name="protein_light">#1AB97226</color>
+    <color name="carbs_light">#1AA8801C</color>
+    <color name="fat_light">#1AB45B54</color>
+    <color name="water_light">#1A43879B</color>
+
+    <!-- Legacy macro aliases -->
+    <color name="accent_orange">#B97226</color>
+    <!-- Aksen khusus langganan premium: cincin avatar dan tanda di ruang chat. -->
+    <color name="premium_gold">#B98A2E</color>
+    <color name="premium_gold_light">#F7EFD8</color>
+    <color name="premium_gold_text">#7A5A12</color>
+    <color name="accent_orange_light">#1AB97226</color>
+    <color name="accent_yellow">#A8801C</color>
+    <color name="accent_red">#B45B54</color>
+
+    <!-- Tags / badges -->
+    <color name="tag_positive_bg">#E1EEE2</color>
+    <color name="tag_positive_text">#28543D</color>
+    <color name="tag_warning_bg">#F8EED9</color>
+    <color name="tag_warning_text">#80520F</color>
+    <color name="tag_neutral_bg">#E8EDE7</color>
+    <color name="tag_neutral_text">#53635A</color>
+    <color name="mint_soft">#1AE5F1E9</color>
+    <color name="on_mint_soft">#163D2C</color>
+    <color name="ring_track">#E3EAE3</color>
+
+    <!-- Decorative surfaces -->
+    <color name="tertiary_soft_bg">#F4E7DE</color>
+    <color name="tertiary_soft_icon">#E7D0C1</color>
+    <color name="on_tertiary_soft">#68432F</color>
+    <color name="banner_bg">#E8F2EA</color>
+    <color name="banner_text">#1D4731</color>
+    <color name="mascot_bg">#E8F2EA</color>
+    <color name="mascot_text">#1D4731</color>
+    <color name="mascot_body">#2B674C</color>
+    <color name="status_bg">#E1EEE2</color>
+    <color name="status_text">#28543D</color>
+    <color name="avatar_bg">#E9EEE9</color>
+
+    <!-- Base -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="ring_kcal">#2B674C</color>
+    <color name="ring_water">#2F7DA8</color>
+    <color name="ring_steps">#B9761F</color>
+</resources>

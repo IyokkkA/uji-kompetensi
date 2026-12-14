@@ -50,7 +50,10 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Token Bearer kedaluwarsa setelah 30 hari (menit). Sebelumnya `null` =
+    // berlaku selamanya: satu token yang bocor memberi akses permanen tanpa cara
+    // mencabutnya selain ganti password.
+    'expiration' => env('SANCTUM_EXPIRATION', 43_200),
 
     /*
     |--------------------------------------------------------------------------
