@@ -28,7 +28,7 @@ akan menampilkan tombolnya dalam keadaan tersembunyi (bukan tombol palsu).
 4. Isi Client ID **Web** tadi di **server** (aplikasi membacanya lewat `GET /api/config`, jadi tidak perlu build ulang):
 
 ```env
-# backend(laravel)/nutridiet-admin/.env
+# backend/.env
 GOOGLE_WEB_CLIENT_ID=xxxxx.apps.googleusercontent.com
 ```
 

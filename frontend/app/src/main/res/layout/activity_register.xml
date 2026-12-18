@@ -129,7 +129,7 @@
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_person" />
 
                 <EditText
@@ -173,7 +173,7 @@
                     android:contentDescription="@null"
                     android:importantForAccessibility="no"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_mail" />
 
                 <EditText
@@ -216,7 +216,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/s_a11y_kunci"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_lock" />
 
                 <EditText
@@ -277,7 +277,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/s_a11y_kunci"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_lock" />
 
                 <EditText

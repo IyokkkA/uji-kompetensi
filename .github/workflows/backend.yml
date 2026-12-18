@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: backend(laravel)/nutridiet-admin
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +26,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.composer/cache
-          key: composer-${{ hashFiles('backend(laravel)/nutridiet-admin/composer.lock') }}
+          key: composer-${{ hashFiles('backend/composer.lock') }}
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist

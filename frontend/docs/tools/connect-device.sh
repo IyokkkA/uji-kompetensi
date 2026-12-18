@@ -37,11 +37,11 @@ echo "adb reverse: $(adb -s "$DEVICE" reverse --list | tr '\n' ' ')"
 # 2. Pastikan backend benar-benar hidup di laptop
 if ! curl -s --max-time 5 "http://127.0.0.1:$PORT/api/ping" > /tmp/nutridiet_ping.json; then
   echo "Backend belum jalan di port $PORT."
-  echo "Jalankan dulu:  cd 'D:/uji kompetensi/backend(laravel)/nutridiet-admin' && php artisan serve --host=0.0.0.0 --port=$PORT"
+  echo "Jalankan dulu:  cd 'D:/TA/backend' && php artisan serve --host=0.0.0.0 --port=$PORT"
   exit 1
 fi
 echo "Backend   : $(cat /tmp/nutridiet_ping.json)"
 
 # 3. Bukti dari sisi HP: server akan mencatat permintaan ini di storage/logs/laravel.log
 echo "Uji dari HP: buka aplikasi Nutridiet -> layar login menampilkan 'Terhubung ke database'."
-echo "Log server : grep 'api/ping hit' 'D:/uji kompetensi/backend(laravel)/nutridiet-admin/storage/logs/laravel.log'"
+echo "Log server : grep 'api/ping hit' 'D:/TA/backend/storage/logs/laravel.log'"

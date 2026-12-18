@@ -28,7 +28,7 @@ export PATH="$PATH:/c/Users/${USER:-$USERNAME}/AppData/Local/Microsoft/WinGet/Pa
 echo "Menunggu backend di port $PORT ..."
 if ! curl -s --max-time 5 "http://127.0.0.1:$PORT/api/ping" >/dev/null; then
   echo "Backend belum jalan. Jalankan dulu:"
-  echo "  cd 'D:/uji kompetensi/backend(laravel)/nutridiet-admin' && php artisan serve --port=$PORT"
+  echo "  cd 'D:/TA/backend' && php artisan serve --port=$PORT"
   exit 1
 fi
 echo "Backend OK: $(curl -s "http://127.0.0.1:$PORT/api/ping")"

@@ -21,7 +21,7 @@ PORT="${API_PORT:-8000}"
 SDK="${ANDROID_SDK_ROOT:-/c/Users/${USER:-$USERNAME}/AppData/Local/Android/Sdk}"
 PKG="${APP_PACKAGE:-com.example.nutridietapp}"
 PREFS="$PKG/shared_prefs/nutridiet_api.xml"
-BACKEND="${BACKEND_DIR:-D:/uji kompetensi/backend(laravel)/nutridiet-admin}"
+BACKEND="${BACKEND_DIR:-D:/TA/backend}"
 
 export PATH="$PATH:$SDK/platform-tools"
 export PATH="$PATH:/c/Program Files (x86)/cloudflared:/c/Program Files/cloudflared"

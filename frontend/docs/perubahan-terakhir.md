@@ -425,7 +425,7 @@ Setelah data disandikan (AES-GCM), ada tiga pemborosan yang muncul dan sudah dip
 | `MainActivity.render()` | makanan/menit hari ini dibaca di 3 tempat | dibaca sekali, dipakai bersama |
 
 Angka: cold start 361/286/261 ms (3x), PSS ±72 MB, 66 unit test lulus.
-Rincian lengkap: `backend(laravel)/nutridiet-admin/docs/efisiensi.md`.
+Rincian lengkap: `backend/docs/efisiensi.md`.
 
 ## 4. AI Camera: tiga tingkat keyakinan
 

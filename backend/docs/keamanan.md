@@ -248,7 +248,7 @@ Rincian item ke-3 ada di aplikasi: `ApiConfig.validateBaseUrl()` menolak alamat
 ## 8. Cara menguji ulang
 
 ```bash
-cd "backend(laravel)/nutridiet-admin"
+cd "backend"
 php artisan config:clear
 php vendor/bin/phpunit --testdox
 ```

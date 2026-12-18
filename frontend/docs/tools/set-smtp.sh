@@ -10,7 +10,7 @@ set -euo pipefail
 
 EMAIL="${1:-}"
 PASS="${2:-}"
-BACKEND="D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+BACKEND="D:/TA/backend"
 
 if [ -z "$EMAIL" ] || [ -z "$PASS" ]; then
   echo "Pemakaian: bash docs/tools/set-smtp.sh alamat@gmail.com \"app-password\""

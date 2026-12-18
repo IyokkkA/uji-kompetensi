@@ -7,7 +7,7 @@ tanpa tanda tangan.
 ## 1. Buat kunci (sekali saja)
 
 ```bash
-cd "Frontend(Android)"
+cd "frontend"
 keytool -genkeypair -keystore nutridiet-release.jks -alias nutridiet \
   -keyalg RSA -keysize 2048 -validity 10000 \
   -storepass <PASSWORD_ANDA> -keypass <PASSWORD_ANDA> \

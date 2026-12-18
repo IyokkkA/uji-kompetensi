@@ -70,7 +70,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:contentDescription="@string/s_a11y_keamanan"
-                    android:tint="@color/primary"
+                    app:tint="@color/primary"
                     app:srcCompat="@drawable/ic_lock" />
 
                 <TextView
@@ -111,7 +111,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/s_nama"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         app:srcCompat="@drawable/ic_person" />
 
                     <LinearLayout
@@ -142,7 +142,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_ubah"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -156,7 +156,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/s_a11y_telepon"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         app:srcCompat="@drawable/ic_phone" />
 
                     <LinearLayout
@@ -187,7 +187,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_ubah"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -201,7 +201,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@null" android:importantForAccessibility="no"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         app:srcCompat="@drawable/ic_mail" />
 
                     <LinearLayout
@@ -232,7 +232,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_ubah"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -246,7 +246,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/s_umur"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         app:srcCompat="@drawable/ic_person" />
 
                     <LinearLayout
@@ -277,7 +277,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_ubah"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -291,7 +291,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:contentDescription="@string/s_jenis_kelamin"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         app:srcCompat="@drawable/ic_person" />
 
                     <LinearLayout
@@ -322,7 +322,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_ubah"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
             </LinearLayout>
@@ -352,7 +352,7 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:contentDescription="@string/s_kata_sandi_2"
-                    android:tint="@color/primary"
+                    app:tint="@color/primary"
                     app:srcCompat="@drawable/ic_lock" />
 
                 <LinearLayout
@@ -382,7 +382,7 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:contentDescription="@string/s_ubah"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 
@@ -447,7 +447,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:contentDescription="@string/s_a11y_keamanan"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -482,7 +482,7 @@
                         android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
-                        android:tint="@color/on_surface_variant"
+                        app:tint="@color/on_surface_variant"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -517,7 +517,7 @@
                         android:layout_height="18dp"
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
-                        android:tint="@color/error"
+                        app:tint="@color/error"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
             </LinearLayout>

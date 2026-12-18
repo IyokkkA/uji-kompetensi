@@ -72,7 +72,7 @@ diubah dengan build ulang.
 - Kalau sudah ada pesanan menunggu, tombol dinonaktifkan dan bertuliskan
   "Menunggu pembayaran".
 - Endpoint `pay` di server menolak permintaan pengguna (403) — lihat
-  `backend(laravel)/nutridiet-admin/docs/keamanan.md`.
+  `backend/docs/keamanan.md`.
 
 ## 5a. CAPTCHA puzzle saat pendaftaran
 
@@ -110,7 +110,7 @@ pihak ketiga, tanpa internet):
 ## 8. Cara menguji ulang
 
 ```bash
-cd "Frontend(Android)"
+cd "frontend"
 ./gradlew :app:testDebugUnitTest        # 63 unit test
 ./gradlew :app:assembleRelease          # build rilis + R8
 ```

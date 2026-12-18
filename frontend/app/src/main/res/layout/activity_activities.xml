@@ -155,7 +155,7 @@
                             android:contentDescription="@null" android:importantForAccessibility="no"
                             android:scaleType="centerInside"
                             app:srcCompat="@drawable/ic_bolt"
-                            android:tint="@color/on_primary_fixed" />
+                            app:tint="@color/on_primary_fixed" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -271,7 +271,7 @@
                                     android:contentDescription="@null" android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     app:srcCompat="@drawable/ic_timer"
-                                    android:tint="@color/on_secondary_container" />
+                                    app:tint="@color/on_secondary_container" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -338,7 +338,7 @@
                                     android:contentDescription="@null" android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     app:srcCompat="@drawable/ic_local_fire_department"
-                                    android:tint="@color/on_tertiary_soft" />
+                                    app:tint="@color/on_tertiary_soft" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -413,7 +413,7 @@
                                 android:contentDescription="@string/s_aktif"
                                 android:scaleType="centerInside"
                                 app:srcCompat="@drawable/ic_schedule"
-                                android:tint="@color/primary" />
+                                app:tint="@color/primary" />
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -863,7 +863,7 @@
                         android:contentDescription="@null" android:importantForAccessibility="no"
                         android:scaleType="centerInside"
                         app:srcCompat="@drawable/ic_eco"
-                        android:tint="@color/banner_text" />
+                        app:tint="@color/banner_text" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -879,10 +879,6 @@
                         android:textColor="@color/banner_text"
                         android:textSize="14sp"
                         android:textStyle="bold" />
-
-                    {{-- Dulu isinya tulisan tetap "membakar 28% ..." yang tidak terhubung
-                         ke data mana pun. Sekarang diisi ActivitiesActivity dari angka asli;
-                         bannernya disembunyikan kalau belum ada data. --}}
                     <TextView
                         android:id="@+id/tvInsightLine"
                         android:layout_width="wrap_content"

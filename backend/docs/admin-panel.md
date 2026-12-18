@@ -115,7 +115,7 @@ untuk semua halaman.
 ### Test otomatis
 
 ```bash
-cd "backend(laravel)/nutridiet-admin"
+cd "backend"
 php artisan view:clear && php artisan route:clear
 php vendor/bin/phpunit --testdox
 ```

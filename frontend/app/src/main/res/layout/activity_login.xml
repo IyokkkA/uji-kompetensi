@@ -142,7 +142,7 @@
                             android:contentDescription="@null" android:importantForAccessibility="no"
                             android:scaleType="centerInside"
                             app:srcCompat="@drawable/ic_mail"
-                            android:tint="@color/on_surface_variant" />
+                            app:tint="@color/on_surface_variant" />
 
                         <EditText
                             android:id="@+id/emailInput"
@@ -200,7 +200,7 @@
                             android:contentDescription="@string/s_a11y_kunci"
                             android:scaleType="centerInside"
                             app:srcCompat="@drawable/ic_lock"
-                            android:tint="@color/on_surface_variant" />
+                            app:tint="@color/on_surface_variant" />
 
                         <EditText
                             android:id="@+id/passwordInput"
@@ -352,7 +352,7 @@
                     android:contentDescription="@string/s_a11y_memuat"
                     android:scaleType="centerInside"
                     app:srcCompat="@drawable/ic_loading_spinner"
-                    android:tint="@color/surface" />
+                    app:tint="@color/surface" />
 
                 <TextView
                     android:layout_width="wrap_content"

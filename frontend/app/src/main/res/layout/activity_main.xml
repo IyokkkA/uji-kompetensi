@@ -220,7 +220,7 @@
                                 android:contentDescription="@null" android:importantForAccessibility="no"
                                 android:scaleType="centerInside"
                                 app:srcCompat="@drawable/ic_pie_chart"
-                                android:tint="@color/primary" />
+                                app:tint="@color/primary" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -712,7 +712,7 @@
                         android:layout_marginStart="6dp"
                         android:contentDescription="@string/home_week_title"
                         android:scaleType="centerInside"
-                        android:tint="@color/outline"
+                        app:tint="@color/outline"
                         app:srcCompat="@drawable/ic_chevron_right" />
                 </LinearLayout>
 
@@ -813,7 +813,7 @@
                     android:layout_height="22dp"
                     android:contentDescription="@string/community_title"
                     android:scaleType="centerInside"
-                    android:tint="@color/primary"
+                    app:tint="@color/primary"
                     app:srcCompat="@drawable/ic_community" />
 
                 <LinearLayout
@@ -844,7 +844,7 @@
                     android:layout_height="18dp"
                     android:contentDescription="@string/community_title"
                     android:scaleType="centerInside"
-                    android:tint="@color/outline"
+                    app:tint="@color/outline"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 
@@ -892,7 +892,7 @@
                                     android:contentDescription="@null" android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     app:srcCompat="@drawable/ic_water_drop"
-                                    android:tint="@color/water" />
+                                    app:tint="@color/water" />
                             </LinearLayout>
 
                             <TextView
@@ -1050,7 +1050,7 @@
                                     android:contentDescription="@null" android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     app:srcCompat="@drawable/ic_fire"
-                                    android:tint="@color/primary" />
+                                    app:tint="@color/primary" />
                             </LinearLayout>
 
                             <TextView
@@ -1139,7 +1139,7 @@
                                 android:contentDescription="@null" android:importantForAccessibility="no"
                                 android:scaleType="centerInside"
                                 app:srcCompat="@drawable/ic_walk"
-                                android:tint="@color/primary" />
+                                app:tint="@color/primary" />
 
                             <TextView
                                 android:id="@+id/tvSteps"

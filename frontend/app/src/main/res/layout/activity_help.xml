@@ -125,7 +125,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/help_open"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 
@@ -184,7 +184,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/help_open"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 
@@ -240,7 +240,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/help_open"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 
@@ -286,7 +286,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/help_open"
                     android:scaleType="centerInside"
-                    android:tint="@color/on_surface_variant"
+                    app:tint="@color/on_surface_variant"
                     app:srcCompat="@drawable/ic_chevron_right" />
             </LinearLayout>
 

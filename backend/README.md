@@ -1,13 +1,13 @@
 # NutriDiet — Backend Laravel + Admin Dashboard
 
-Backend untuk aplikasi Android **NutriDiet** (lihat `Frontend(Android)/Nutridiet`).
+Backend untuk aplikasi Android **NutriDiet** (lihat `frontend/Nutridiet`).
 Menyimpan semua data user dari frontend + dashboard admin (Blade + Tailwind + Chart.js).
 Database default **SQLite**, isi awal **data dummy** via seeder.
 
 ## Cara jalan (Windows)
 
 ```powershell
-cd "D:\uji kompetensi\backend(laravel)\nutridiet-admin"
+cd "D:\TA\backend"
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 

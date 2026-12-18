@@ -180,7 +180,7 @@ foreach($p->query("EXPLAIN SELECT id,name FROM bpom_catalogue ORDER BY name LIMI
   echo $r["type"]," ",$r["key"]," ",$r["Extra"],"\n";'
 
 # Android
-cd "Frontend(Android)"
+cd "frontend"
 ./gradlew :app:testDebugUnitTest
 ```
 

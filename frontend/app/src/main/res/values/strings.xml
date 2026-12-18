@@ -530,7 +530,7 @@
     <string name="mot_gain_title">Ayo kuatkan, %1$s!</string>
     <string name="mot_gain_body">Masih ada %1$s kcal untuk mencapai target hari ini, dan %2$s kg lagi menuju target ototmu.</string>
     <string name="mot_protein_title">Cek proteinmu</string>
-    <string name="mot_protein_body">Protein hari ini %1$s g dari target %2$s g. Telur, tempe, atau yogurt bisa menutup selisihnya.</string>
+    <string name="mot_protein_body">Protein hari ini %1$d g dari target %2$d g. Telur, tempe, atau yogurt bisa menutup selisihnya.</string>
     <string name="mot_gain_tip_title">Tips hari ini</string>
     <string name="mot_gain_tip_body">Latihan beban 3x seminggu + cukup tidur memberi hasil lebih besar daripada menambah kalori sembarangan.</string>
     <string name="mot_keep_title">Pagi, %1$s!</string>

@@ -52,7 +52,7 @@ XENDIT_INVOICE_DURATION=86400
 Setelah mengubah `.env`:
 
 ```bash
-cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+cd "D:/TA/backend"
 php artisan config:clear
 ```
 
@@ -109,7 +109,7 @@ tanpa token, siapa pun yang tahu URL callback bisa mengirim "PAID" palsu.
 ## Memeriksa tanpa membuka aplikasi
 
 ```bash
-cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+cd "D:/TA/backend"
 
 # 1. Route webhook & halaman penutup terdaftar
 php artisan route:list --path=xendit

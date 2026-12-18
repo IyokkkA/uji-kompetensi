@@ -41,7 +41,7 @@
                     android:layout_height="18dp"
                     android:contentDescription="@string/banner_tip"
                     android:scaleType="centerInside"
-                    android:tint="@color/primary"
+                    app:tint="@color/primary"
                     app:srcCompat="@drawable/ic_eco" />
             </LinearLayout>
 

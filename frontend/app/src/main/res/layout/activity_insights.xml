@@ -23,7 +23,7 @@
             android:contentDescription="@string/common_back"
             android:padding="10dp"
             android:scaleType="centerInside"
-            android:tint="@color/on_surface"
+            app:tint="@color/on_surface"
             app:srcCompat="@drawable/ic_arrow_back" />
 
         <TextView

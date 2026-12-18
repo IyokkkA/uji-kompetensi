@@ -29,7 +29,7 @@
                 android:layout_height="40dp"
                 android:contentDescription="@string/s_a11y_kunci"
                 android:scaleType="centerInside"
-                android:tint="@color/primary"
+                app:tint="@color/primary"
                 app:srcCompat="@drawable/ic_lock" />
         </LinearLayout>
 
@@ -105,7 +105,7 @@
                 android:layout_height="20dp"
                 android:contentDescription="@string/s_a11y_sidik_jari"
                 android:scaleType="centerInside"
-                android:tint="@color/primary"
+                app:tint="@color/primary"
                 app:srcCompat="@drawable/ic_fingerprint" />
 
             <TextView

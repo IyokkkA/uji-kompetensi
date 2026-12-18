@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -39,6 +40,12 @@ class LockActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Tombol kembali tidak membuka aplikasi: pindah ke latar belakang saja.
+                moveTaskToBack(true)
+            }
+        })
         // Data kesehatan dan pesan pribadi tidak boleh ikut terekam screenshot atau
         // screen recorder aplikasi lain.
         window.setFlags(
@@ -95,11 +102,6 @@ class LockActivity : AppCompatActivity() {
         })
     }
 
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun onBackPressed() {
-        // Tombol kembali tidak membuka aplikasi: pindah ke latar belakang saja.
-        moveTaskToBack(true)
-    }
 
     // ------------------------------------------------------------- sidik jari
 

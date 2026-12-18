@@ -25,7 +25,7 @@
             android:contentDescription="@string/common_back"
             android:padding="10dp"
             android:scaleType="centerInside"
-            android:tint="@color/on_surface"
+            app:tint="@color/on_surface"
             app:srcCompat="@drawable/ic_arrow_back" />
 
         <TextView
@@ -324,7 +324,7 @@
                     android:layout_height="18dp"
                     android:contentDescription="@null" android:importantForAccessibility="no"
                     android:scaleType="centerInside"
-                    android:tint="@color/banner_text"
+                    app:tint="@color/banner_text"
                     app:srcCompat="@drawable/ic_info" />
 
                 <TextView

@@ -6,7 +6,7 @@ melompat.
 ## Sebelum berangkat (30 menit sebelumnya)
 
 1. **Nyalakan XAMPP** → Start **MySQL** saja (Apache tidak dipakai).
-2. Buka terminal di `D:/uji kompetensi/Frontend(Android)`:
+2. Buka terminal di `D:/TA/frontend`:
 
    ```bash
    bash scripts/dev-usb.sh --check
@@ -24,7 +24,7 @@ melompat.
 ## Saat akan demo (5 menit sebelum dipanggil)
 
 ```bash
-cd "D:/uji kompetensi/Frontend(Android)"
+cd "D:/TA/frontend"
 bash scripts/dev-usb.sh
 ```
 
@@ -78,20 +78,20 @@ curl -i http://127.0.0.1:8000/api/nutrition
 #    -> cukup tunjukkan tests/Feature/ApiSecurityTest.php di editor
 
 # 4. Semua test
-cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin" && php vendor/bin/phpunit --testdox
-cd "D:/uji kompetensi/Frontend(Android)" && ./gradlew :app:testDebugUnitTest
+cd "D:/TA/backend" && php vendor/bin/phpunit --testdox
+cd "D:/TA/frontend" && ./gradlew :app:testDebugUnitTest
 ```
 
 ## Peta dokumen (kalau penguji bertanya "mana buktinya?")
 
 | Pertanyaan | Dokumen |
 |---|---|
-| Keamanan API & sesi | `backend(laravel)/nutridiet-admin/docs/keamanan.md` |
-| Keamanan data di HP | `Frontend(Android)/docs/keamanan.md` |
-| Panel admin & menunya | `backend(laravel)/nutridiet-admin/docs/admin-panel.md` |
-| Pembayaran premium (Xendit) | `Frontend(Android)/docs/xendit.md` |
-| Efisiensi + angka ukur | `backend(laravel)/nutridiet-admin/docs/efisiensi.md` |
-| Terjemahan 12 bahasa | `Frontend(Android)/docs/i18n.md` |
-| Build rilis & tanda tangan | `Frontend(Android)/docs/release-build.md` |
-| Sambungan HP–PC | `Frontend(Android)/docs/backend-integration.md` |
-| Laporan revisi (untuk slide) | `Frontend(Android)/artifacts/revisi/laporan-revisi.html` |
+| Keamanan API & sesi | `backend/docs/keamanan.md` |
+| Keamanan data di HP | `frontend/docs/keamanan.md` |
+| Panel admin & menunya | `backend/docs/admin-panel.md` |
+| Pembayaran premium (Xendit) | `frontend/docs/xendit.md` |
+| Efisiensi + angka ukur | `backend/docs/efisiensi.md` |
+| Terjemahan 12 bahasa | `frontend/docs/i18n.md` |
+| Build rilis & tanda tangan | `frontend/docs/release-build.md` |
+| Sambungan HP–PC | `frontend/docs/backend-integration.md` |
+| Laporan revisi (untuk slide) | `frontend/artifacts/revisi/laporan-revisi.html` |

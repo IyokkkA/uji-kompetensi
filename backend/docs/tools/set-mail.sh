@@ -13,7 +13,7 @@
 
 set -uo pipefail
 
-BACKEND="${BACKEND_DIR:-D:/uji kompetensi/backend(laravel)/nutridiet-admin}"
+BACKEND="${BACKEND_DIR:-D:/TA/backend}"
 SENDER="${MAIL_SENDER:-nutridiet.official@gmail.com}"
 
 cd "$BACKEND" || { echo "Folder backend tidak ditemukan: $BACKEND"; exit 1; }

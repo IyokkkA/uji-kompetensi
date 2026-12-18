@@ -142,7 +142,7 @@
     <string name="mot_lose_tip_body">Fill half your plate with vegetables and drink a glass of water before eating. The easiest way to curb hunger.</string>
     <string name="mot_lose_tip_title">Today\'s tip</string>
     <string name="mot_lose_title">Keep going, %1$s!</string>
-    <string name="mot_protein_body">Protein today is %1$s g of a %2$s g target. Eggs, tempeh or yogurt can close the gap.</string>
+    <string name="mot_protein_body">Protein today is %1$d g of a %2$d g target. Eggs, tempeh or yogurt can close the gap.</string>
     <string name="mot_protein_title">Check your protein</string>
     <string name="mot_reminder_row">Daily Motivation</string>
     <string name="mot_reminder_sub">Every morning at 07:00, based on your target</string>

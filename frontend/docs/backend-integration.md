@@ -1,7 +1,7 @@
 # Menyambungkan Nutridiet (Android) ke database Laravel
 
 Aplikasi sekarang **benar-benar membaca dan menulis ke database MySQL** milik web admin
-(`D:/uji kompetensi/backend(laravel)/nutridiet-admin`), bukan lagi data contoh di HP.
+(`D:/TA/backend`), bukan lagi data contoh di HP.
 
 ## Cara kerja singkat
 
@@ -24,7 +24,7 @@ Pola datanya **offline-first**:
 ### 1. Nyalakan backend (Laragon + Laravel)
 
 ```bash
-cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+cd "D:/TA/backend"
 php artisan serve --host=0.0.0.0 --port=8000
 ```
 
@@ -148,7 +148,7 @@ boleh dikembalikan ke aturan bawaan tanpa mengubah sisi aplikasi.
 - Log server mencatat permintaan dari HP:
 
 ```bash
-grep 'api/ping hit' "D:/uji kompetensi/backend(laravel)/nutridiet-admin/storage/logs/laravel.log"
+grep 'api/ping hit' "D:/TA/backend/storage/logs/laravel.log"
 # local.INFO: api/ping hit {"agent":"Dalvik/2.1.0 (Linux; U; Android 13; 21061110AG ...)"}
 ```
 
@@ -317,7 +317,7 @@ tidak boleh dipakai untuk data produksi.
 ## Satu perintah untuk demo (paling praktis)
 
 ```bash
-cd "D:/uji kompetensi/Frontend(Android)"
+cd "D:/TA/frontend"
 bash docs/tools/serve.sh          # otomatis pilih ngrok lalu cloudflared
 bash docs/tools/serve.sh ngrok    # paksa ngrok
 bash docs/tools/serve.sh cloudflared
@@ -382,7 +382,7 @@ Gmail menolak kata sandi akun biasa untuk SMTP. Buat **App Password 16 huruf**:
 3. Simpan dan uji sekaligus (sandi diketik di terminal sendiri, tidak ditampilkan):
 
 ```bash
-cd "D:/uji kompetensi/backend(laravel)/nutridiet-admin"
+cd "D:/TA/backend"
 bash docs/tools/set-mail.sh
 ```
 

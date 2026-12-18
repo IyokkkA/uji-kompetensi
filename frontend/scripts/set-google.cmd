@@ -7,7 +7,7 @@ rem   - set-google.cmd "C:\path\google-services.json"
 rem   - set-google.cmd 1234567890-abc.apps.googleusercontent.com
 setlocal
 set "HERE=%~dp0"
-set "BACKEND=%HERE%..\..\backend(laravel)\nutridiet-admin"
+set "BACKEND=%HERE%..\..\backend"
 
 if "%~1"=="" (
   echo.

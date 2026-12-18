@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Frontend(Android)
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
 
@@ -36,4 +36,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: Frontend(Android)/app/build/reports/tests/testDebugUnitTest
+          path: frontend/app/build/reports/tests/testDebugUnitTest

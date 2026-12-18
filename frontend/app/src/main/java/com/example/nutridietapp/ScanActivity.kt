@@ -93,6 +93,7 @@ class ScanActivity : BaseActivity() {
             .show()
     }
 
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
     private fun startCamera() {
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener({

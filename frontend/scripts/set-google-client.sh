@@ -7,9 +7,9 @@
 #   bash scripts/set-google-client.sh --check
 set -u
 
-BACKEND="$(cd "$(dirname "$0")/../../backend(laravel)/nutridiet-admin" 2>/dev/null && pwd)"
+BACKEND="$(cd "$(dirname "$0")/../../backend" 2>/dev/null && pwd)"
 if [ -z "${BACKEND:-}" ] || [ ! -f "$BACKEND/.env" ]; then
-  echo "Folder backend tidak ditemukan. Jalankan skrip ini dari folder Frontend(Android)." >&2
+  echo "Folder backend tidak ditemukan. Jalankan skrip ini dari folder frontend." >&2
   exit 1
 fi
 

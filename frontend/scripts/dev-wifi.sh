@@ -12,8 +12,8 @@
 set -u
 
 ADB="/c/Users/Angga/AppData/Local/Android/Sdk/platform-tools/adb"
-BACKEND="D:/uji kompetensi/backend(laravel)/nutridiet-admin"
-PROJECT="D:/uji kompetensi/Frontend(Android)"
+BACKEND="D:/TA/backend"
+PROJECT="D:/TA/frontend"
 APK="$PROJECT/app/build/outputs/apk/release/app-release.apk"
 PKG="com.example.nutridietapp"
 PORT=8000
